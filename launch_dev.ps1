@@ -1,59 +1,47 @@
-# ============================================================
-# AstroNova - Full Local Dev Launcher
-# Launches: Gateway (8000), Forecasting (8004), Copilot (8009), Frontend (3000)
-# ============================================================
+﻿$BaseDir = $PSScriptRoot
+$VenvPython = Join-Path $BaseDir "venv\Scripts\python.exe"
 
-$BaseDir = if ($PSScriptRoot) { $PSScriptRoot } else { Get-Location }
-$VenvPython = "$BaseDir\venv\Scripts\python.exe"
 if (!(Test-Path $VenvPython)) {
-    $VenvPython = "python"
+    throw "Virtual environment Python not found: $VenvPython"
 }
 
+$envSettings = @"
+`$env:OPENBLAS_NUM_THREADS='1'
+`$env:MKL_NUM_THREADS='1'
+`$env:OMP_NUM_THREADS='1'
+`$env:NUMEXPR_NUM_THREADS='1'
+`$env:PYTHONPATH='$BaseDir;$BaseDir\shared'
+Set-Location '$BaseDir'
+"@
+
+Write-Host "Starting ASTRONOVA services..." -ForegroundColor Cyan
+
+# Gateway
+$gwCmd = $envSettings + "& '$VenvPython' -m uvicorn services.gateway.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir '$BaseDir\services' --reload-dir '$BaseDir\shared'"
+Start-Process powershell.exe -ArgumentList @("-NoExit", "-Command", $gwCmd)
+
+Start-Sleep -Seconds 3
+
+# Forecasting
+$fcCmd = $envSettings + "& '$VenvPython' -m uvicorn services.forecasting.main:app --host 0.0.0.0 --port 8004 --reload --reload-dir '$BaseDir\services' --reload-dir '$BaseDir\shared'"
+Start-Process powershell.exe -ArgumentList @("-NoExit", "-Command", $fcCmd)
+
+Start-Sleep -Seconds 3
+
+# Copilot
+$cpCmd = $envSettings + "& '$VenvPython' -m uvicorn services.copilot.main:app --host 0.0.0.0 --port 8009 --reload --reload-dir '$BaseDir\services' --reload-dir '$BaseDir\shared'"
+Start-Process powershell.exe -ArgumentList @("-NoExit", "-Command", $cpCmd)
+
+Start-Sleep -Seconds 3
+
+# Frontend: use npm.cmd through cmd.exe
+$frontendDir = Join-Path $BaseDir "frontend"
+$frontendCmd = "cd /d `"$frontendDir`" && npm.cmd run dev"
+Start-Process cmd.exe -ArgumentList @("/k", $frontendCmd)
+
 Write-Host ""
-Write-Host "=========================================" -ForegroundColor Cyan
-Write-Host "  AstroNova Local Dev Launcher" -ForegroundColor Cyan
-Write-Host "=========================================" -ForegroundColor Cyan
-Write-Host ""
-
-# -- 1. Gateway (port 8000) ----------------------------------
-Write-Host "[1/4] Starting API Gateway on http://localhost:8000 ..." -ForegroundColor Yellow
-$gwCmd = "& '$VenvPython' -m uvicorn services.gateway.main:app --host 0.0.0.0 --port 8000 --reload"
-Start-Process powershell -ArgumentList "-NoExit", "-Command", `
-    "`$env:PYTHONPATH='$BaseDir;$BaseDir\shared'; cd '$BaseDir'; $gwCmd"
-
-Start-Sleep -Seconds 2
-
-# -- 2. Forecasting Service (port 8004) ---------------------
-Write-Host "[2/4] Starting Forecasting Service on http://localhost:8004 ..." -ForegroundColor Yellow
-$fcCmd = "& '$VenvPython' -m uvicorn services.forecasting.main:app --host 0.0.0.0 --port 8004 --reload"
-Start-Process powershell -ArgumentList "-NoExit", "-Command", `
-    "`$env:PYTHONPATH='$BaseDir;$BaseDir\shared'; cd '$BaseDir'; $fcCmd"
-
-Start-Sleep -Seconds 2
-
-# -- 3. Copilot Service (port 8009) ------------------------
-Write-Host "[3/4] Starting Copilot Service on http://localhost:8009 ..." -ForegroundColor Yellow
-$cpCmd = "& '$VenvPython' -m uvicorn services.copilot.main:app --host 0.0.0.0 --port 8009 --reload"
-Start-Process powershell -ArgumentList "-NoExit", "-Command", `
-    "`$env:PYTHONPATH='$BaseDir;$BaseDir\shared'; cd '$BaseDir'; $cpCmd"
-
-Start-Sleep -Seconds 2
-
-# -- 4. Frontend (Next.js on port 3000) ---------------------
-Write-Host "[4/4] Starting Frontend (Next.js) on http://localhost:3000 ..." -ForegroundColor Yellow
-Start-Process powershell -ArgumentList "-NoExit", "-Command", `
-    "cd '$BaseDir\frontend'; npm run dev"
-
-Write-Host ""
-Write-Host "=========================================" -ForegroundColor Green
-Write-Host "  All services launched!" -ForegroundColor Green
-Write-Host "-----------------------------------------" -ForegroundColor Green
-Write-Host "  Frontend UI   : http://localhost:3000" -ForegroundColor White
-Write-Host "  API Gateway   : http://localhost:8000" -ForegroundColor White
-Write-Host "  Gateway Docs  : http://localhost:8000/docs" -ForegroundColor White
-Write-Host "  Forecasting   : http://localhost:8004" -ForegroundColor White
-Write-Host "  Forecast Docs : http://localhost:8004/docs" -ForegroundColor White
-Write-Host "  Copilot API   : http://localhost:8009" -ForegroundColor White
-Write-Host "=========================================" -ForegroundColor Green
-Write-Host ""
-Write-Host "Close individual PowerShell windows to stop services." -ForegroundColor Gray
+Write-Host "Startup commands submitted." -ForegroundColor Green
+Write-Host "UI          : http://localhost:3000"
+Write-Host "Gateway     : http://localhost:8000/docs"
+Write-Host "Forecasting : http://localhost:8004/docs"
+Write-Host "Copilot     : http://localhost:8009/docs"

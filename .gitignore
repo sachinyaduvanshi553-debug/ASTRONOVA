@@ -19,6 +19,7 @@ data/
 *.pkl
 *.parquet
 *.onnx
+*.onnx.data
 *.pt
 *.pth
 checkpoints/

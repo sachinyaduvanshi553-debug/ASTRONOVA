@@ -1,0 +1,427 @@
+===========================================================================
+ASTRONOVA — COMPLETE LOCAL PROJECT AUDIT
+===========================================================================
+
+[1] DATA INVENTORY
+
+datasets/raw:
+  datasets\raw\goes_xray\sci_xrs-l2-avg1m_g16_d20260621_v2-1-0.nc | 0.091 MB
+  datasets\raw\goes_xray\sci_xrs-l2-avg1m_g16_d20260621_v2-1-0.nc.metadata.json | 0.000 MB
+  datasets\raw\heli1os\solexs_l2_20260621_v1.0.fits | 0.109 MB
+  datasets\raw\heli1os\solexs_l2_20260621_v1.0.fits.metadata.json | 0.000 MB
+  datasets\raw\noaa_events\20260621events.txt | 0.001 MB
+  datasets\raw\noaa_events\20260621events.txt.metadata.json | 0.001 MB
+  datasets\raw\sdo_images\aia.npy | 0.024 MB
+  datasets\raw\sdo_images\aia.npy.metadata.json | 0.000 MB
+  datasets\raw\solexs\solexs_l2_20260621_v1.0.fits | 0.107 MB
+  datasets\raw\solexs\solexs_l2_20260621_v1.0.fits.metadata.json | 0.000 MB
+
+datasets/processed:
+  datasets\processed\goes_processed.parquet | 0.685 MB
+  datasets\processed\normalizer.pkl | 0.001 MB
+
+data/raw_backup:
+  data\raw_backup\auxiliary\donki_event_catalog_v2.xls | 0.061 MB
+  data\raw_backup\cme\cmea_clean.csv | 0.042 MB
+  data\raw_backup\cme\cme_clean.csv | 0.040 MB
+  data\raw_backup\goes\goes_xrs_oct2024_jan2025.csv | 6.017 MB
+  data\raw_backup\gst\gst_clean.csv | 0.004 MB
+  data\raw_backup\helios\helios_filtered.parquet | 1875.438 MB
+  data\raw_backup\noaa_labels\noaa_flares.csv | 0.022 MB
+  data\raw_backup\sep\sep_clean.csv | 0.004 MB
+  data\raw_backup\solexs\solexs_ml_ready.csv | 2556.037 MB
+
+data/processed:
+  data\processed\solar_flare_features_2010_2018.parquet | 16.757 MB
+
+data/final:
+
+[2] PARQUET VALIDATION
+
+FILE: data\processed\solar_flare_features_2010_2018.parquet
+Rows: 84577
+Row groups: 1
+Schema: ['timestamp', 'harp_num', 'label', 'ABSNJZH', 'AREA_ACR', 'MEANALP', 'MEANGBH', 'MEANGBT', 'MEANGBZ', 'MEANJZD', 'MEANJZH', 'MEANPOT', 'MEANSHR', 'SHRGT45', 'TOTBSQ', 'TOTFX', 'TOTFY', 'TOTFZ', 'TOTPOT', 'TOTUSJH', 'TOTUSJZ', 'USFLUX', 'SAVNCPP', 'R_VALUE', 'EPSX', 'EPSY', 'EPSZ', 'MEANF']
+Sample time values: [datetime.datetime(2010, 5, 1, 0, 0, tzinfo=zoneinfo.ZoneInfo(key='UTC')), datetime.datetime(2010, 5, 1, 0, 0, tzinfo=zoneinfo.ZoneInfo(key='UTC')), datetime.datetime(2010, 5, 1, 1, 0, tzinfo=zoneinfo.ZoneInfo(key='UTC')), datetime.datetime(2010, 5, 1, 2, 0, tzinfo=zoneinfo.ZoneInfo(key='UTC')), datetime.datetime(2010, 5, 1, 3, 0, tzinfo=zoneinfo.ZoneInfo(key='UTC'))]
+Sample label values: label [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+FILE: data\raw_backup\helios\helios_filtered.parquet
+Rows: 152777503
+Row groups: 1234
+Schema: ['timestamp', 'mjd', 'count_rate', 'stat_err', 'detector', 'energy_low', 'energy_high', 'timebin', 'duration', 'counts', 'snr']
+Sample time values: [datetime.datetime(2024, 10, 1, 0, 0, 0, 514000), datetime.datetime(2024, 10, 1, 0, 0, 1, 514000), datetime.datetime(2024, 10, 1, 0, 0, 2, 514000), datetime.datetime(2024, 10, 1, 0, 0, 3, 514000), datetime.datetime(2024, 10, 1, 0, 0, 0, 704000)]
+Sample time values: [1.0, 1.0, 1.0, 1.0, 1.0]
+
+FILE: data\cleaned\helios\helios_filtered.parquet
+Rows: 152777503
+Row groups: 1234
+Schema: ['timestamp', 'mjd', 'count_rate', 'stat_err', 'detector', 'energy_low', 'energy_high', 'timebin', 'duration', 'counts', 'snr']
+Sample time values: [datetime.datetime(2024, 10, 1, 0, 0, 0, 514000), datetime.datetime(2024, 10, 1, 0, 0, 1, 514000), datetime.datetime(2024, 10, 1, 0, 0, 2, 514000), datetime.datetime(2024, 10, 1, 0, 0, 3, 514000), datetime.datetime(2024, 10, 1, 0, 0, 0, 704000)]
+Sample time values: [1.0, 1.0, 1.0, 1.0, 1.0]
+
+FILE: datasets\features\feature_matrix.parquet
+Rows: 84577
+Row groups: 1
+Schema: ['timestamp', 'harp_num', 'label', 'ABSNJZH', 'AREA_ACR', 'MEANALP', 'MEANGBH', 'MEANGBT', 'MEANGBZ', 'MEANJZD', 'MEANJZH', 'MEANPOT', 'MEANSHR', 'SHRGT45', 'TOTBSQ', 'TOTFX', 'TOTFY', 'TOTFZ', 'TOTPOT', 'TOTUSJH', 'TOTUSJZ', 'USFLUX', 'SAVNCPP', 'R_VALUE', 'EPSX', 'EPSY', 'EPSZ', 'MEANF']
+Sample time values: [datetime.datetime(2010, 5, 1, 0, 0, tzinfo=zoneinfo.ZoneInfo(key='UTC')), datetime.datetime(2010, 5, 1, 0, 0, tzinfo=zoneinfo.ZoneInfo(key='UTC')), datetime.datetime(2010, 5, 1, 1, 0, tzinfo=zoneinfo.ZoneInfo(key='UTC')), datetime.datetime(2010, 5, 1, 2, 0, tzinfo=zoneinfo.ZoneInfo(key='UTC')), datetime.datetime(2010, 5, 1, 3, 0, tzinfo=zoneinfo.ZoneInfo(key='UTC'))]
+Sample label values: label [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+FILE: datasets\processed\goes_processed.parquet
+Rows: 1440
+Row groups: 1
+Schema: ['soft_xray_flux', 'hard_xray_flux', 'quality_flag', 'soft_xray_flux_log_scaled', 'hard_xray_flux_log_scaled', 'xray_ratio', 'spectral_hardness', 'log_soft_flux', 'log_hard_flux', 'log_flux_diff', 'flux_severity', 'soft_xray_gradient', 'hard_xray_gradient', 'flux_acceleration', 'energy_proxy', 'precursor_score', 'lifecycle_phase', 'soft_flux_roll_mean_5', 'soft_flux_roll_std_5', 'soft_flux_roll_min_5', 'soft_flux_roll_max_5', 'soft_flux_roll_skew_5', 'soft_flux_roll_kurt_5', 'hard_flux_roll_mean_5', 'hard_flux_roll_std_5', 'soft_flux_roll_mean_15', 'soft_flux_roll_std_15', 'soft_flux_roll_min_15', 'soft_flux_roll_max_15', 'soft_flux_roll_skew_15', 'soft_flux_roll_kurt_15', 'hard_flux_roll_mean_15', 'hard_flux_roll_std_15', 'soft_flux_roll_mean_30', 'soft_flux_roll_std_30', 'soft_flux_roll_min_30', 'soft_flux_roll_max_30', 'soft_flux_roll_skew_30', 'soft_flux_roll_kurt_30', 'hard_flux_roll_mean_30', 'hard_flux_roll_std_30', 'soft_flux_roll_mean_60', 'soft_flux_roll_std_60', 'soft_flux_roll_min_60', 'soft_flux_roll_max_60', 'soft_flux_roll_skew_60', 'soft_flux_roll_kurt_60', 'hard_flux_roll_mean_60', 'hard_flux_roll_std_60', 'soft_flux_gradient', 'hard_flux_gradient', 'soft_flux_accel', 'ewma_soft_5', 'ewma_soft_15', 'soft_rolling_entropy_30', 'hour_sin', 'hour_cos', 'doy_sin', 'doy_cos', 'soft_lag_1', 'soft_lag_5', 'soft_lag_15', 'soft_lag_30', 'label_class', 'label_binary', 'time']
+Sample time values: [datetime.datetime(2026, 6, 21, 0, 0, tzinfo=zoneinfo.ZoneInfo(key='UTC')), datetime.datetime(2026, 6, 21, 0, 1, tzinfo=zoneinfo.ZoneInfo(key='UTC')), datetime.datetime(2026, 6, 21, 0, 2, tzinfo=zoneinfo.ZoneInfo(key='UTC')), datetime.datetime(2026, 6, 21, 0, 3, tzinfo=zoneinfo.ZoneInfo(key='UTC')), datetime.datetime(2026, 6, 21, 0, 4, tzinfo=zoneinfo.ZoneInfo(key='UTC'))]
+Sample label values: label_class ['', '', '', '', '', '', '', '', '', '']
+Sample label values: label_binary [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+[3] CSV DATA AND LABEL INSPECTION
+
+FILE: data\raw_backup\solexs\solexs_ml_ready.csv | SIZE: 2556.04 MB
+['time', 'flux', 'source_file', 'date', 'file_date', 'flux_norm', 'rolling_mean', 'rolling_std', 'flux_diff', 'is_anomaly', 'rolling_mean_5', 'rolling_std_5', 'rolling_mean_15', 'rolling_std_15', 'rolling_mean_60', 'rolling_std_60', 'flux_diff_1', 'flux_diff_5', 'flux_diff_15', 'flux_pct_change_1']
+['1727741109.0', '4992.0', '/content/extracted_data/AL1_SLX_L1_20241001_v1.0/SDD2/AL1_SOLEXS_20241001_SDD2_L1.lc', '2024-10-01 00:05:09', '20241001', '6.274575016023059', '4949.1', '44.871629766453054', '-25.0', '1', '4969.8', '37.90382566443827', '4951.666666666667', '45.71287200194088', '4982.366666666667', '56.169527496741345', '-25.0', '46.0', '121.0', '-0.004983057604145857']
+['1727741110.0', '5002.0', '/content/extracted_data/AL1_SLX_L1_20241001_v1.1/SDD2/AL1_SOLEXS_20241001_SDD2_L1.lc', '2024-10-01 00:05:10', '20241001', '6.28761954429471', '4956.25', '39.89839068120597', '10.0', '1', '4984.8', '30.93056740507885', '4959.266666666666', '43.808783637630185', '4981.616666666667', '55.58932090670112', '10.0', '75.0', '114.0', '0.0020032051282050656']
+['1727741111.0', '5049.0', '/content/extracted_data/AL1_SLX_L1_20241001_v1.0/SDD2/AL1_SOLEXS_20241001_SDD2_L1.lc', '2024-10-01 00:05:11', '20241001', '6.348928827171471', '4968.0', '38.02630668369697', '47.0', '1', '4999.2', '41.38477981094171', '4962.466666666666', '48.56934169185462', '4981.883333333333', '55.87761798867716', '47.0', '72.0', '48.0', '0.009396241503398572']
+
+FILE: data\raw_backup\goes\goes_xrs_oct2024_jan2025.csv | SIZE: 6.02 MB
+['time', 'xrsa_flux', 'xrsb_flux']
+['2024-10-01 00:00:00', '1.5573169e-05', '7.634016e-05']
+['2024-10-01 00:01:00', '1.5157135e-05', '7.50735e-05']
+['2024-10-01 00:02:00', '1.50205315e-05', '7.3796895e-05']
+
+FILE: data\raw_backup\noaa_labels\noaa_flares.csv | SIZE: 0.02 MB
+['beginTime', 'peakTime', 'endTime', 'classType', 'activeRegionNum', 'sourceLocation', 'MAIN_CLASS']
+['2024-10-01T14:41Z', '2024-10-01T14:52Z', '2024-10-01T14:56Z', 'M1.0', '13843.0', 'S12W10', 'M']
+['2024-10-01T18:52Z', '2024-10-01T19:17Z', '2024-10-01T19:37Z', 'M1.5', '13842.0', 'S17E18', 'M']
+['2024-10-01T21:58Z', '2024-10-01T22:20Z', '2024-10-01T22:29Z', 'X7.1', '13842.0', 'S17E18', 'X']
+
+FILE: data\raw_backup\cme\cme_clean.csv | SIZE: 0.04 MB
+['activityID', 'startTime', 'sourceLocation', 'activeRegionNum', 'speed', 'latitude', 'longitude', 'halfAngle', 'linked_FLR']
+['2024-10-01T01:09:00-CME-001', '2024-10-01 01:09:00+00:00', 'S18E30', '13842.0', '276.0', '-24.0', '-26.0', '31.0', '2024-09-30T23:37:00-FLR-001']
+['2024-10-01T01:25:00-CME-001', '2024-10-01 01:25:00+00:00', 'S15W65', '13834.0', '566.0', '-25.0', '69.0', '11.0', '']
+['2024-10-01T14:00:00-CME-001', '2024-10-01 14:00:00+00:00', '', '', '333.0', '56.0', '', '12.0', '']
+
+FILE: data\raw_backup\sep\sep_clean.csv | SIZE: 0.00 MB
+['sepID', 'eventTime', 'instrument', 'linked_FLR', 'linked_CME', 'n_linked_events']
+['2024-10-09T03:50:00-SEP-001', '2024-10-09 03:50:00+00:00', 'GOES-P: SEISS >100 MeV', '2024-10-09T01:25:00-FLR-001', '2024-10-09T02:12:00-CME-001', '2']
+['2024-10-09T04:28:00-SEP-001', '2024-10-09 04:28:00+00:00', 'MODEL: REleASE:SOHO/EPHIN 15.8-39.8 MeV', '', '2024-10-09T02:12:00-CME-001', '1']
+['2024-10-09T04:34:00-SEP-001', '2024-10-09 04:34:00+00:00', 'MODEL: REleASE:ACE/EPAM 15.8-39.8 MeV', '', '2024-10-09T02:12:00-CME-001', '1']
+
+[4] FITS / NETCDF / NUMPY INSPECTION
+
+FILE: datasets\raw\heli1os\solexs_l2_20260621_v1.0.fits | SIZE: 114721 bytes
+
+FILE: datasets\raw\solexs\solexs_l2_20260621_v1.0.fits | SIZE: 111840 bytes
+
+FILE: datasets\raw\goes_xray\sci_xrs-l2-avg1m_g16_d20260621_v2-1-0.nc | SIZE: 95055 bytes
+NUMPY: datasets\raw\sdo_images\aia.npy Shape: (6, 64, 64) Dtype: uint8
+astropy not installed; FITS headers skipped
+xarray not installed; NetCDF inspection skipped
+
+[5] IMAGE SEQUENCE VALIDATION
+
+FILE: datasets\image_sequences\test_sequences.json
+Type: list
+Count: 3
+First record: [{'anchor_timestamp': '2024-10-02T17:00:00+00:00', 'anchor_idx': 41, 'window_start': '2024-10-01T17:00:00+00:00', 'image_paths': ['datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_170000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_180000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_190000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_200000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_210000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_220000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_230000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_000000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_010000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_020000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_030000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_040000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_050000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_060000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_070000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_080000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_090000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_100000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_110000.png', 'datasets\\raw\\sdo_i
+
+FILE: datasets\image_sequences\train_sequences.json
+Type: list
+Count: 14
+First record: [{'anchor_timestamp': '2024-10-02T00:00:00+00:00', 'anchor_idx': 24, 'window_start': '2024-10-01T00:00:00+00:00', 'image_paths': ['datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_000000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_010000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_020000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_030000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_040000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_050000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_060000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_070000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_080000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_090000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_100000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_110000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_120000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_130000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_140000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_150000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_160000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_170000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_180000.png', 'datasets\\raw\\sdo_i
+
+FILE: datasets\image_sequences\validation_sequences.json
+Type: list
+Count: 3
+First record: [{'anchor_timestamp': '2024-10-02T14:00:00+00:00', 'anchor_idx': 38, 'window_start': '2024-10-01T14:00:00+00:00', 'image_paths': ['datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_140000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_150000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_160000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_170000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_180000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_190000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_200000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_210000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_220000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241001_230000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_000000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_010000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_020000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_030000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_040000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_050000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_060000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_070000.png', 'datasets\\raw\\sdo_images\\synthetic\\synthetic_20241002_080000.png', 'datasets\\raw\\sdo_i
+
+IMAGE CSV: datasets\image_sequences\test_metadata.csv
+['anchor_timestamp', 'n_images', 'active_region_id', 'h15m_C_plus', 'h15m_M_plus', 'h15m_X_plus', 'h15m_max_class', 'h30m_C_plus', 'h30m_M_plus', 'h30m_X_plus', 'h30m_max_class', 'h60m_C_plus', 'h60m_M_plus', 'h60m_X_plus', 'h60m_max_class']
+['2024-10-02T17:00:00+00:00', '25', '13780', 'False', 'False', 'False', 'quiet', 'False', 'False', 'False', 'quiet', 'False', 'False', 'False', 'quiet']
+['2024-10-02T18:00:00+00:00', '25', '13780', 'False', 'False', 'False', 'quiet', 'False', 'False', 'False', 'quiet', 'False', 'False', 'False', 'quiet']
+['2024-10-02T19:00:00+00:00', '25', '13780', 'False', 'False', 'False', 'quiet', 'False', 'False', 'False', 'quiet', 'False', 'False', 'False', 'quiet']
+
+IMAGE CSV: datasets\image_sequences\train_metadata.csv
+['anchor_timestamp', 'n_images', 'active_region_id', 'h15m_C_plus', 'h15m_M_plus', 'h15m_X_plus', 'h15m_max_class', 'h30m_C_plus', 'h30m_M_plus', 'h30m_X_plus', 'h30m_max_class', 'h60m_C_plus', 'h60m_M_plus', 'h60m_X_plus', 'h60m_max_class']
+['2024-10-02T00:00:00+00:00', '25', '13780', 'False', 'False', 'False', 'quiet', 'False', 'False', 'False', 'quiet', 'False', 'False', 'False', 'quiet']
+['2024-10-02T01:00:00+00:00', '25', '13780', 'True', 'True', 'True', 'X', 'True', 'True', 'True', 'X', 'True', 'True', 'True', 'X']
+['2024-10-02T02:00:00+00:00', '25', '13780', 'False', 'False', 'False', 'quiet', 'False', 'False', 'False', 'quiet', 'False', 'False', 'False', 'quiet']
+
+IMAGE CSV: datasets\image_sequences\validation_metadata.csv
+['anchor_timestamp', 'n_images', 'active_region_id', 'h15m_C_plus', 'h15m_M_plus', 'h15m_X_plus', 'h15m_max_class', 'h30m_C_plus', 'h30m_M_plus', 'h30m_X_plus', 'h30m_max_class', 'h60m_C_plus', 'h60m_M_plus', 'h60m_X_plus', 'h60m_max_class']
+['2024-10-02T14:00:00+00:00', '25', '13780', 'False', 'False', 'False', 'quiet', 'False', 'False', 'False', 'quiet', 'False', 'False', 'False', 'quiet']
+['2024-10-02T15:00:00+00:00', '25', '13780', 'False', 'False', 'False', 'quiet', 'False', 'False', 'False', 'quiet', 'False', 'False', 'False', 'quiet']
+['2024-10-02T16:00:00+00:00', '25', '13780', 'True', 'True', 'False', 'M', 'True', 'True', 'False', 'M', 'True', 'True', 'False', 'M']
+
+[6] MODEL CHECKPOINTS
+PyTorch: 2.12.1+cpu
+
+MODEL: models\bilstm_aditya_real.pt | SIZE: 149509 bytes
+Top-level keys: ['lstm.weight_ih_l0', 'lstm.weight_hh_l0', 'lstm.bias_ih_l0', 'lstm.bias_hh_l0', 'lstm.weight_ih_l0_reverse', 'lstm.weight_hh_l0_reverse', 'lstm.bias_ih_l0_reverse', 'lstm.bias_hh_l0_reverse', 'lstm.weight_ih_l1', 'lstm.weight_hh_l1', 'lstm.bias_ih_l1', 'lstm.bias_hh_l1', 'lstm.weight_ih_l1_reverse', 'lstm.weight_hh_l1_reverse', 'lstm.bias_ih_l1_reverse', 'lstm.bias_hh_l1_reverse', 'fc_class.weight', 'fc_class.bias', 'fc_reg.weight', 'fc_reg.bias']
+Tensor keys/shapes:
+  lstm.weight_ih_l0 (128, 1)
+  lstm.weight_hh_l0 (128, 32)
+  lstm.bias_ih_l0 (128,)
+  lstm.bias_hh_l0 (128,)
+  lstm.weight_ih_l0_reverse (128, 1)
+  lstm.weight_hh_l0_reverse (128, 32)
+  lstm.bias_ih_l0_reverse (128,)
+  lstm.bias_hh_l0_reverse (128,)
+  lstm.weight_ih_l1 (128, 64)
+  lstm.weight_hh_l1 (128, 32)
+  lstm.bias_ih_l1 (128,)
+  lstm.bias_hh_l1 (128,)
+
+MODEL: models\cnn_detector.pt | SIZE: 13 bytes
+SAFE LOAD FAILED: Weights only load failed. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+Please file an issue with the following so that we can make `weights_only=True` compatible with your use case: WeightsUnpickler error: 
+
+Unsupported operand 100
+
+Check the docum
+
+MODEL: models\lstm_forecaster.pt | SIZE: 13 bytes
+SAFE LOAD FAILED: Weights only load failed. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+Please file an issue with the following so that we can make `weights_only=True` compatible with your use case: WeightsUnpickler error: 
+
+Unsupported operand 100
+
+Check the docum
+
+MODEL: models\transformer_model.pt | SIZE: 13 bytes
+SAFE LOAD FAILED: Weights only load failed. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+Please file an issue with the following so that we can make `weights_only=True` compatible with your use case: WeightsUnpickler error: 
+
+Unsupported operand 100
+
+Check the docum
+
+MODEL: models\xgboost_classifier.pt | SIZE: 13 bytes
+SAFE LOAD FAILED: Weights only load failed. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+Please file an issue with the following so that we can make `weights_only=True` compatible with your use case: WeightsUnpickler error: 
+
+Unsupported operand 100
+
+Check the docum
+
+MODEL: models\gru\best.pt | SIZE: 440281 bytes
+Top-level keys: ['gru.weight_ih_l0', 'gru.weight_hh_l0', 'gru.bias_ih_l0', 'gru.bias_hh_l0', 'gru.weight_ih_l0_reverse', 'gru.weight_hh_l0_reverse', 'gru.bias_ih_l0_reverse', 'gru.bias_hh_l0_reverse', 'gru.weight_ih_l1', 'gru.weight_hh_l1', 'gru.bias_ih_l1', 'gru.bias_hh_l1', 'gru.weight_ih_l1_reverse', 'gru.weight_hh_l1_reverse', 'gru.bias_ih_l1_reverse', 'gru.bias_hh_l1_reverse', 'fc_class.weight', 'fc_class.bias', 'fc_reg.weight', 'fc_reg.bias']
+Tensor keys/shapes:
+  gru.weight_ih_l0 (192, 15)
+  gru.weight_hh_l0 (192, 64)
+  gru.bias_ih_l0 (192,)
+  gru.bias_hh_l0 (192,)
+  gru.weight_ih_l0_reverse (192, 15)
+  gru.weight_hh_l0_reverse (192, 64)
+  gru.bias_ih_l0_reverse (192,)
+  gru.bias_hh_l0_reverse (192,)
+  gru.weight_ih_l1 (192, 128)
+  gru.weight_hh_l1 (192, 64)
+  gru.bias_ih_l1 (192,)
+  gru.bias_hh_l1 (192,)
+
+MODEL: models\image_features\mlp_model.pt | SIZE: 5778541 bytes
+Top-level keys: ['network.0.weight', 'network.0.bias', 'network.3.weight', 'network.3.bias', 'network.6.weight', 'network.6.bias']
+Tensor keys/shapes:
+  network.0.weight (512, 2560)
+  network.0.bias (512,)
+  network.3.weight (256, 512)
+  network.3.bias (256,)
+  network.6.weight (5, 256)
+  network.6.bias (5,)
+
+MODEL: models\lstm\best.pt | SIZE: 581145 bytes
+Top-level keys: ['lstm.weight_ih_l0', 'lstm.weight_hh_l0', 'lstm.bias_ih_l0', 'lstm.bias_hh_l0', 'lstm.weight_ih_l0_reverse', 'lstm.weight_hh_l0_reverse', 'lstm.bias_ih_l0_reverse', 'lstm.bias_hh_l0_reverse', 'lstm.weight_ih_l1', 'lstm.weight_hh_l1', 'lstm.bias_ih_l1', 'lstm.bias_hh_l1', 'lstm.weight_ih_l1_reverse', 'lstm.weight_hh_l1_reverse', 'lstm.bias_ih_l1_reverse', 'lstm.bias_hh_l1_reverse', 'fc_class.weight', 'fc_class.bias', 'fc_reg.weight', 'fc_reg.bias']
+Tensor keys/shapes:
+  lstm.weight_ih_l0 (256, 15)
+  lstm.weight_hh_l0 (256, 64)
+  lstm.bias_ih_l0 (256,)
+  lstm.bias_hh_l0 (256,)
+  lstm.weight_ih_l0_reverse (256, 15)
+  lstm.weight_hh_l0_reverse (256, 64)
+  lstm.bias_ih_l0_reverse (256,)
+  lstm.bias_hh_l0_reverse (256,)
+  lstm.weight_ih_l1 (256, 128)
+  lstm.weight_hh_l1 (256, 64)
+  lstm.bias_ih_l1 (256,)
+  lstm.bias_hh_l1 (256,)
+
+MODEL: models\transformer\best.pt | SIZE: 3549335 bytes
+Top-level keys: ['input_projection.weight', 'input_projection.bias', 'pos_encoder.pe', 'transformer_encoder.layers.0.self_attn.in_proj_weight', 'transformer_encoder.layers.0.self_attn.in_proj_bias', 'transformer_encoder.layers.0.self_attn.out_proj.weight', 'transformer_encoder.layers.0.self_attn.out_proj.bias', 'transformer_encoder.layers.0.linear1.weight', 'transformer_encoder.layers.0.linear1.bias', 'transformer_encoder.layers.0.linear2.weight', 'transformer_encoder.layers.0.linear2.bias', 'transformer_encoder.layers.0.norm1.weight', 'transformer_encoder.layers.0.norm1.bias', 'transformer_encoder.layers.0.norm2.weight', 'transformer_encoder.layers.0.norm2.bias', 'transformer_encoder.layers.1.self_attn.in_proj_weight', 'transformer_encoder.layers.1.self_attn.in_proj_bias', 'transformer_encoder.layers.1.self_attn.out_proj.weight', 'transformer_encoder.layers.1.self_attn.out_proj.bias', 'transformer_encoder.layers.1.linear1.weight', 'transformer_encoder.layers.1.linear1.bias', 'transformer_encoder.layers.1.linear2.weight', 'transformer_encoder.layers.1.linear2.bias', 'transformer_encoder.layers.1.norm1.weight', 'transformer_encoder.layers.1.norm1.bias', 'transformer_encoder.layers.1.norm2.weight', 'transformer_encoder.layers.1.norm2.bias', 'fc_class.weight', 'fc_class.bias', 'fc_reg.weight']
+Tensor keys/shapes:
+  input_projection.weight (64, 15)
+  input_projection.bias (64,)
+  pos_encoder.pe (1, 5000, 64)
+  transformer_encoder.layers.0.self_attn.in_proj_weight (192, 64)
+  transformer_encoder.layers.0.self_attn.in_proj_bias (192,)
+  transformer_encoder.layers.0.self_attn.out_proj.weight (64, 64)
+  transformer_encoder.layers.0.self_attn.out_proj.bias (64,)
+  transformer_encoder.layers.0.linear1.weight (2048, 64)
+  transformer_encoder.layers.0.linear1.bias (2048,)
+  transformer_encoder.layers.0.linear2.weight (64, 2048)
+  transformer_encoder.layers.0.linear2.bias (64,)
+  transformer_encoder.layers.0.norm1.weight (64,)
+
+MODEL: checkpoints\EXP_001_BASELINE_best_roc_auc.pt | SIZE: 1888180 bytes
+Top-level keys: ['patch_projection.weight', 'patch_projection.bias', 'pos_encoder.pe', 'transformer_encoder.layers.0.self_attn.in_proj_weight', 'transformer_encoder.layers.0.self_attn.in_proj_bias', 'transformer_encoder.layers.0.self_attn.out_proj.weight', 'transformer_encoder.layers.0.self_attn.out_proj.bias', 'transformer_encoder.layers.0.linear1.weight', 'transformer_encoder.layers.0.linear1.bias', 'transformer_encoder.layers.0.linear2.weight', 'transformer_encoder.layers.0.linear2.bias', 'transformer_encoder.layers.0.norm1.weight', 'transformer_encoder.layers.0.norm1.bias', 'transformer_encoder.layers.0.norm2.weight', 'transformer_encoder.layers.0.norm2.bias', 'transformer_encoder.layers.1.self_attn.in_proj_weight', 'transformer_encoder.layers.1.self_attn.in_proj_bias', 'transformer_encoder.layers.1.self_attn.out_proj.weight', 'transformer_encoder.layers.1.self_attn.out_proj.bias', 'transformer_encoder.layers.1.linear1.weight', 'transformer_encoder.layers.1.linear1.bias', 'transformer_encoder.layers.1.linear2.weight', 'transformer_encoder.layers.1.linear2.bias', 'transformer_encoder.layers.1.norm1.weight', 'transformer_encoder.layers.1.norm1.bias', 'transformer_encoder.layers.1.norm2.weight', 'transformer_encoder.layers.1.norm2.bias', 'flatten_linear.weight', 'flatten_linear.bias', 'classifier.weight']
+Tensor keys/shapes:
+  patch_projection.weight (128, 32)
+  patch_projection.bias (128,)
+  pos_encoder.pe (1, 22, 128)
+  transformer_encoder.layers.0.self_attn.in_proj_weight (384, 128)
+  transformer_encoder.layers.0.self_attn.in_proj_bias (384,)
+  transformer_encoder.layers.0.self_attn.out_proj.weight (128, 128)
+  transformer_encoder.layers.0.self_attn.out_proj.bias (128,)
+  transformer_encoder.layers.0.linear1.weight (256, 128)
+  transformer_encoder.layers.0.linear1.bias (256,)
+  transformer_encoder.layers.0.linear2.weight (128, 256)
+  transformer_encoder.layers.0.linear2.bias (128,)
+  transformer_encoder.layers.0.norm1.weight (128,)
+
+MODEL: checkpoints\EXP_001_BASELINE_final.pt | SIZE: 1887921 bytes
+Top-level keys: ['patch_projection.weight', 'patch_projection.bias', 'pos_encoder.pe', 'transformer_encoder.layers.0.self_attn.in_proj_weight', 'transformer_encoder.layers.0.self_attn.in_proj_bias', 'transformer_encoder.layers.0.self_attn.out_proj.weight', 'transformer_encoder.layers.0.self_attn.out_proj.bias', 'transformer_encoder.layers.0.linear1.weight', 'transformer_encoder.layers.0.linear1.bias', 'transformer_encoder.layers.0.linear2.weight', 'transformer_encoder.layers.0.linear2.bias', 'transformer_encoder.layers.0.norm1.weight', 'transformer_encoder.layers.0.norm1.bias', 'transformer_encoder.layers.0.norm2.weight', 'transformer_encoder.layers.0.norm2.bias', 'transformer_encoder.layers.1.self_attn.in_proj_weight', 'transformer_encoder.layers.1.self_attn.in_proj_bias', 'transformer_encoder.layers.1.self_attn.out_proj.weight', 'transformer_encoder.layers.1.self_attn.out_proj.bias', 'transformer_encoder.layers.1.linear1.weight', 'transformer_encoder.layers.1.linear1.bias', 'transformer_encoder.layers.1.linear2.weight', 'transformer_encoder.layers.1.linear2.bias', 'transformer_encoder.layers.1.norm1.weight', 'transformer_encoder.layers.1.norm1.bias', 'transformer_encoder.layers.1.norm2.weight', 'transformer_encoder.layers.1.norm2.bias', 'flatten_linear.weight', 'flatten_linear.bias', 'classifier.weight']
+Tensor keys/shapes:
+  patch_projection.weight (128, 32)
+  patch_projection.bias (128,)
+  pos_encoder.pe (1, 22, 128)
+  transformer_encoder.layers.0.self_attn.in_proj_weight (384, 128)
+  transformer_encoder.layers.0.self_attn.in_proj_bias (384,)
+  transformer_encoder.layers.0.self_attn.out_proj.weight (128, 128)
+  transformer_encoder.layers.0.self_attn.out_proj.bias (128,)
+  transformer_encoder.layers.0.linear1.weight (256, 128)
+  transformer_encoder.layers.0.linear1.bias (256,)
+  transformer_encoder.layers.0.linear2.weight (128, 256)
+  transformer_encoder.layers.0.linear2.bias (128,)
+  transformer_encoder.layers.0.norm1.weight (128,)
+
+MODEL: checkpoints\EXP_LOSS_Focal_g2_a75_best_roc_auc.pt | SIZE: 1888365 bytes
+Top-level keys: ['patch_projection.weight', 'patch_projection.bias', 'pos_encoder.pe', 'transformer_encoder.layers.0.self_attn.in_proj_weight', 'transformer_encoder.layers.0.self_attn.in_proj_bias', 'transformer_encoder.layers.0.self_attn.out_proj.weight', 'transformer_encoder.layers.0.self_attn.out_proj.bias', 'transformer_encoder.layers.0.linear1.weight', 'transformer_encoder.layers.0.linear1.bias', 'transformer_encoder.layers.0.linear2.weight', 'transformer_encoder.layers.0.linear2.bias', 'transformer_encoder.layers.0.norm1.weight', 'transformer_encoder.layers.0.norm1.bias', 'transformer_encoder.layers.0.norm2.weight', 'transformer_encoder.layers.0.norm2.bias', 'transformer_encoder.layers.1.self_attn.in_proj_weight', 'transformer_encoder.layers.1.self_attn.in_proj_bias', 'transformer_encoder.layers.1.self_attn.out_proj.weight', 'transformer_encoder.layers.1.self_attn.out_proj.bias', 'transformer_encoder.layers.1.linear1.weight', 'transformer_encoder.layers.1.linear1.bias', 'transformer_encoder.layers.1.linear2.weight', 'transformer_encoder.layers.1.linear2.bias', 'transformer_encoder.layers.1.norm1.weight', 'transformer_encoder.layers.1.norm1.bias', 'transformer_encoder.layers.1.norm2.weight', 'transformer_encoder.layers.1.norm2.bias', 'flatten_linear.weight', 'flatten_linear.bias', 'classifier.weight']
+Tensor keys/shapes:
+  patch_projection.weight (128, 32)
+  patch_projection.bias (128,)
+  pos_encoder.pe (1, 22, 128)
+  transformer_encoder.layers.0.self_attn.in_proj_weight (384, 128)
+  transformer_encoder.layers.0.self_attn.in_proj_bias (384,)
+  transformer_encoder.layers.0.self_attn.out_proj.weight (128, 128)
+  transformer_encoder.layers.0.self_attn.out_proj.bias (128,)
+  transformer_encoder.layers.0.linear1.weight (256, 128)
+  transformer_encoder.layers.0.linear1.bias (256,)
+  transformer_encoder.layers.0.linear2.weight (128, 256)
+  transformer_encoder.layers.0.linear2.bias (128,)
+  transformer_encoder.layers.0.norm1.weight (128,)
+
+MODEL: checkpoints\EXP_LOSS_Weighted_BCE_w10_best_roc_auc.pt | SIZE: 1888513 bytes
+Top-level keys: ['patch_projection.weight', 'patch_projection.bias', 'pos_encoder.pe', 'transformer_encoder.layers.0.self_attn.in_proj_weight', 'transformer_encoder.layers.0.self_attn.in_proj_bias', 'transformer_encoder.layers.0.self_attn.out_proj.weight', 'transformer_encoder.layers.0.self_attn.out_proj.bias', 'transformer_encoder.layers.0.linear1.weight', 'transformer_encoder.layers.0.linear1.bias', 'transformer_encoder.layers.0.linear2.weight', 'transformer_encoder.layers.0.linear2.bias', 'transformer_encoder.layers.0.norm1.weight', 'transformer_encoder.layers.0.norm1.bias', 'transformer_encoder.layers.0.norm2.weight', 'transformer_encoder.layers.0.norm2.bias', 'transformer_encoder.layers.1.self_attn.in_proj_weight', 'transformer_encoder.layers.1.self_attn.in_proj_bias', 'transformer_encoder.layers.1.self_attn.out_proj.weight', 'transformer_encoder.layers.1.self_attn.out_proj.bias', 'transformer_encoder.layers.1.linear1.weight', 'transformer_encoder.layers.1.linear1.bias', 'transformer_encoder.layers.1.linear2.weight', 'transformer_encoder.layers.1.linear2.bias', 'transformer_encoder.layers.1.norm1.weight', 'transformer_encoder.layers.1.norm1.bias', 'transformer_encoder.layers.1.norm2.weight', 'transformer_encoder.layers.1.norm2.bias', 'flatten_linear.weight', 'flatten_linear.bias', 'classifier.weight']
+Tensor keys/shapes:
+  patch_projection.weight (128, 32)
+  patch_projection.bias (128,)
+  pos_encoder.pe (1, 22, 128)
+  transformer_encoder.layers.0.self_attn.in_proj_weight (384, 128)
+  transformer_encoder.layers.0.self_attn.in_proj_bias (384,)
+  transformer_encoder.layers.0.self_attn.out_proj.weight (128, 128)
+  transformer_encoder.layers.0.self_attn.out_proj.bias (128,)
+  transformer_encoder.layers.0.linear1.weight (256, 128)
+  transformer_encoder.layers.0.linear1.bias (256,)
+  transformer_encoder.layers.0.linear2.weight (128, 256)
+  transformer_encoder.layers.0.linear2.bias (128,)
+  transformer_encoder.layers.0.norm1.weight (128,)
+
+MODEL: checkpoints\EXP_LOSS_Weighted_BCE_w10_final.pt | SIZE: 1888254 bytes
+Top-level keys: ['patch_projection.weight', 'patch_projection.bias', 'pos_encoder.pe', 'transformer_encoder.layers.0.self_attn.in_proj_weight', 'transformer_encoder.layers.0.self_attn.in_proj_bias', 'transformer_encoder.layers.0.self_attn.out_proj.weight', 'transformer_encoder.layers.0.self_attn.out_proj.bias', 'transformer_encoder.layers.0.linear1.weight', 'transformer_encoder.layers.0.linear1.bias', 'transformer_encoder.layers.0.linear2.weight', 'transformer_encoder.layers.0.linear2.bias', 'transformer_encoder.layers.0.norm1.weight', 'transformer_encoder.layers.0.norm1.bias', 'transformer_encoder.layers.0.norm2.weight', 'transformer_encoder.layers.0.norm2.bias', 'transformer_encoder.layers.1.self_attn.in_proj_weight', 'transformer_encoder.layers.1.self_attn.in_proj_bias', 'transformer_encoder.layers.1.self_attn.out_proj.weight', 'transformer_encoder.layers.1.self_attn.out_proj.bias', 'transformer_encoder.layers.1.linear1.weight', 'transformer_encoder.layers.1.linear1.bias', 'transformer_encoder.layers.1.linear2.weight', 'transformer_encoder.layers.1.linear2.bias', 'transformer_encoder.layers.1.norm1.weight', 'transformer_encoder.layers.1.norm1.bias', 'transformer_encoder.layers.1.norm2.weight', 'transformer_encoder.layers.1.norm2.bias', 'flatten_linear.weight', 'flatten_linear.bias', 'classifier.weight']
+Tensor keys/shapes:
+  patch_projection.weight (128, 32)
+  patch_projection.bias (128,)
+  pos_encoder.pe (1, 22, 128)
+  transformer_encoder.layers.0.self_attn.in_proj_weight (384, 128)
+  transformer_encoder.layers.0.self_attn.in_proj_bias (384,)
+  transformer_encoder.layers.0.self_attn.out_proj.weight (128, 128)
+  transformer_encoder.layers.0.self_attn.out_proj.bias (128,)
+  transformer_encoder.layers.0.linear1.weight (256, 128)
+  transformer_encoder.layers.0.linear1.bias (256,)
+  transformer_encoder.layers.0.linear2.weight (128, 256)
+  transformer_encoder.layers.0.linear2.bias (128,)
+  transformer_encoder.layers.0.norm1.weight (128,)
+
+ONNX VALID: models\vision_test\best.onnx
+Inputs: [('images', [0, 2, 3, 512, 512]), ('telemetry', [0, 10]), ('physics', [0, 5])]
+Outputs: [('predicted_image', [1, 3, 512, 512]), ('class_logits', [1, 5]), ('reg_output', [1, 1])]
+
+[7] TRAINING METRICS
+models\gru\metrics.json {"val_loss": 2.878238408291926}
+models\lightgbm\metrics.json {"status": "trained"}
+models\lstm\metrics.json {"val_loss": 2.833949851208046}
+models\metrics\ensemble_metrics.json {
+    "accuracy": 0.9965277777777778,
+    "precision": 0.975609756097561,
+    "recall": 1.0,
+    "f1": 0.9876543209876543,
+    "roc_auc": 1.0
+}
+models\metrics\lightgbm_metrics.json {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 0.9999999999999999,
+    "pr_auc": 0.9999999999999998,
+    "confusion_matrix": [
+        [
+            251,
+            0
+        ],
+        [
+            0,
+            37
+        ]
+    ]
+}
+models\metrics\xgboost_metrics.json {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "confusion_matrix": [
+        [
+            251,
+            0
+        ],
+        [
+            0,
+            37
+        ]
+    ]
+}
+models\transformer\metrics.json {"val_loss": 2.8271194403288793}
+models\xgboost\metrics.json {"status": "trained"}
+
+[8] KAGGLE TRAINING SOURCE
+astronova_solar_flare_ml_kaggle.ipynb 28499 bytes
+dataset-metadata.json 181 bytes
+kernel-metadata.json 482 bytes
+prepare_kaggle_dataset.py 3390 bytes
+requirements_kaggle.txt 504 bytes
+train_kaggle.py 22202 bytes
+
+[9] ENVIRONMENT
+torch 2.12.1+cpu
+numpy 2.4.6
+pandas 3.0.3
+pyarrow 24.0.0
+sklearn 1.9.0
+xgboost 3.3.0
+lightgbm 4.6.0
+astropy NOT INSTALLED
+xarray NOT INSTALLED
+onnx 1.22.0
+fastapi 0.138.1
+uvicorn 0.49.0
+
+[10] NOVEMBER TRAINING ARTIFACT SEARCH
+astronova_checkpoints.zip NOT FOUND
+best_vision_model.pt NOT FOUND
+training_metrics.json NOT FOUND
+
+===========================================================================
+AUDIT FINISHED — NO FILES MODIFIED
+===========================================================================

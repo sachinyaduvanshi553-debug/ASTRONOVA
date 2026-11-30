@@ -591,11 +591,11 @@ export default function Dashboard() {
   };
 
   const getCategoryBadge = (category: string) => ({
-    Safe: 'bg-neutral-900/30 text-neutral-400/80 border-neutral-500/30',
-    Moderate: 'bg-neutral-950/40 text-neutral-300 border-neutral-400/20',
-    High: 'bg-neutral-900/50 text-neutral-400 border-neutral-500/30',
-    Extreme: 'bg-neutral-800/60 text-neutral-300 border-neutral-600/40',
-  } as Record<string, string>)[category] || 'bg-neutral-900/30 text-neutral-400/80 border-neutral-500/30';
+    Safe: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35 shadow-[0_0_12px_rgba(16,185,129,0.2)]',
+    Moderate: 'bg-amber-500/15 text-amber-300 border-amber-400/35 shadow-[0_0_12px_rgba(245,158,11,0.2)]',
+    High: 'bg-orange-500/15 text-orange-300 border-orange-400/40 shadow-[0_0_14px_rgba(249,115,22,0.25)]',
+    Extreme: 'bg-rose-500/20 text-rose-300 border-rose-400/50 shadow-[0_0_16px_rgba(244,63,94,0.35)] animate-pulse',
+  } as Record<string, string>)[category] || 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35';
 
   const flareProb = predTimeline.find(p => p.label === predictionHorizon)?.flareProbability ?? 0.72;
 
@@ -611,41 +611,44 @@ export default function Dashboard() {
 
 
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-neutral-400 relative">
+    <div className="min-h-screen flex flex-col bg-transparent text-slate-200 relative">
       <div className="bg-blurred-container" />
       <div className="bg-radial-overlay" />
-      <header className="glass-panel sticky top-0 z-50 flex items-center justify-between px-6 py-4 border-b border-neutral-900/30">
+      <header className="glass-panel sticky top-0 z-50 flex items-center justify-between px-6 py-3.5 border-b border-slate-700/40">
 
-        <div className="flex items-center gap-3">
-          <div className="relative">
-            <Compass className="w-8 h-8 text-neutral-500" />
-            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-neutral-500 rounded-full animate-pulse-white" />
+        <div className="flex items-center gap-3.5">
+          <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-amber-500/15 border border-cyan-400/30 shadow-[0_0_20px_rgba(34,211,238,0.2)]">
+            <Compass className="w-6 h-6 text-cyan-300 animate-orbit" />
+            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-cyan-400 rounded-full animate-pulse-white" />
           </div>
           <div>
-            <h1 className="text-xl font-bold tracking-[0.15em] text-neutral-400 uppercase">AstroNova</h1>
-            <p className="text-[10px] text-neutral-400/40 tracking-widest uppercase">Aditya-L1 Space Weather Intelligence Console</p>
+            <div className="flex items-center gap-2">
+              <h1 className="text-xl font-extrabold tracking-[0.18em] bg-gradient-to-r from-white via-cyan-100 to-amber-200 bg-clip-text text-transparent uppercase">AstroNova</h1>
+              <span className="px-2 py-0.5 text-[9px] font-mono font-semibold uppercase tracking-widest rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">L1-LIVE</span>
+            </div>
+            <p className="text-[10px] text-slate-400 tracking-widest uppercase">Aditya-L1 Space Weather Intelligence Console</p>
           </div>
         </div>
-        <div className="flex items-center gap-4 text-sm">
-          <div className="flex items-center gap-2 px-3 py-1.5 bg-neutral-950/30 border border-neutral-500/20 rounded-full text-neutral-400">
-            <span className="w-2 h-2 rounded-full bg-neutral-500 animate-pulse" />
-            <span className="text-[11px] tracking-wide">SoLEXS &amp; HEL1OS Calibrated</span>
+        <div className="flex items-center gap-3 text-sm">
+          <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 bg-emerald-950/30 border border-emerald-500/25 rounded-full text-emerald-300">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
+            <span className="text-[11px] font-medium tracking-wide">SoLEXS &amp; HEL1OS Calibrated</span>
           </div>
           {activeTab === 'vision' && (
-            <div className="flex items-center gap-2 px-3 py-1.5 bg-yellow-950/30 border border-yellow-500/20 rounded-full text-yellow-400">
-              <span className="w-2 h-2 rounded-full bg-yellow-500 animate-pulse" />
-              <span className="text-[11px] tracking-wide">Vision Module Active</span>
+            <div className="flex items-center gap-2 px-3 py-1.5 bg-amber-950/35 border border-amber-400/35 rounded-full text-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.18)]">
+              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+              <span className="text-[11px] font-medium tracking-wide">Vision Module Active</span>
             </div>
           )}
-          <div className="flex items-center gap-2 px-3 py-1.5 bg-neutral-950/20 border border-neutral-500/20 rounded-full text-neutral-400/60">
-            <span className="w-2 h-2 rounded-full bg-neutral-950/200 animate-pulse" />
-            <span className="text-[11px] tracking-wide">Phase: {lifecyclePhase}</span>
+          <div className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-slate-900/60 border border-slate-700/50 rounded-full text-slate-300">
+            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+            <span className="text-[11px] tracking-wide">Phase: <span className="text-white font-semibold">{lifecyclePhase}</span></span>
           </div>
-          <div className="flex items-center gap-2 text-neutral-400/40 font-mono text-xs">
-            <Clock className="w-4 h-4 text-neutral-500/60" />
-            UTC: {currentTime}
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/60 border border-slate-700/40 text-cyan-300 font-mono text-xs tabular-nums">
+            <Clock className="w-3.5 h-3.5 text-cyan-400" />
+            UTC {currentTime}
           </div>
-          <label className="cursor-pointer flex items-center gap-1.5 px-3 py-1.5 bg-neutral-600/80 hover:bg-neutral-600 text-white rounded-full text-xs font-bold tracking-wide transition-all glow-white-strong">
+          <label className="relative overflow-hidden cursor-pointer flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 rounded-full text-xs font-bold tracking-wide transition-all duration-300 hover:scale-[1.03] glow-white-strong animate-shimmer">
             <Upload className="w-3.5 h-3.5" />
             <span>Upload Solar Data</span>
             <input type="file" accept=".jpg,.jpeg,.png,.fits,.tiff,.csv,.json,.txt" onChange={(e) => { handleFileUpload(e); setActiveTab('vision'); }} className="hidden" />
@@ -655,51 +658,53 @@ export default function Dashboard() {
 
 
       <div className="flex-1 flex overflow-hidden">
-        <aside className="w-64 border-r border-neutral-900/20 bg-[#050505] flex flex-col p-4 gap-1">
+        <aside className="w-64 border-r border-slate-800/70 bg-slate-950/65 backdrop-blur-xl flex flex-col p-4 gap-1.5">
           {NAV_ITEMS.map(({ id, icon: Icon, label }) => (
             <button
               key={id}
               id={`nav-${id}`}
               onClick={() => setActiveTab(id)}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 ${
-                activeTab === id ? 'bg-neutral-950/40 text-neutral-400 border-l-4 border-neutral-500 glow-white-border' : 'text-neutral-400/40 hover:bg-neutral-950/20 hover:text-neutral-400/80 border-l-4 border-transparent'
+              className={`group w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-250 ${
+                activeTab === id
+                  ? 'bg-gradient-to-r from-cyan-500/18 to-blue-500/5 text-white border-l-4 border-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.12)]'
+                  : 'text-slate-400 hover:bg-slate-800/45 hover:text-slate-100 border-l-4 border-transparent'
               }`}
             >
-              <Icon className="w-5 h-5" />
-              {label}
+              <Icon className={`w-5 h-5 transition-transform duration-250 group-hover:scale-110 ${activeTab === id ? 'text-cyan-400' : 'text-slate-500 group-hover:text-cyan-300'}`} />
+              <span>{label}</span>
             </button>
           ))}
           <a
             href="/image-forecast"
-            className="w-full flex items-center gap-3 px-4 py-3 mt-2 rounded-lg text-sm font-medium transition-all duration-200 text-cyan-500 hover:bg-cyan-950/20 border-l-4 border-transparent hover:border-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.1)] hover:shadow-[0_0_15px_rgba(6,182,212,0.3)] glow-white-border"
+            className="relative overflow-hidden w-full flex items-center gap-3 px-4 py-3 mt-2 rounded-xl text-sm font-semibold transition-all duration-300 text-cyan-300 bg-cyan-950/25 hover:bg-cyan-900/35 border border-cyan-500/30 hover:border-cyan-400/60 shadow-[0_0_16px_rgba(6,182,212,0.15)] hover:shadow-[0_0_24px_rgba(6,182,212,0.3)] animate-shimmer"
           >
-            <Zap className="w-5 h-5 animate-pulse" />
+            <Zap className="w-5 h-5 text-amber-400 animate-pulse" />
             AI Forecast Panel
           </a>
-          <div className="mt-auto border-t border-neutral-900/20 pt-4">
-            <div className="p-3 bg-neutral-950/20 border border-neutral-500/15 rounded-lg flex items-start gap-2 text-xs glow-white-border">
-              <AlertTriangle className="w-5 h-5 text-neutral-500 shrink-0" />
+          <div className="mt-auto border-t border-slate-800/70 pt-4">
+            <div className="p-3.5 bg-gradient-to-br from-rose-950/35 to-amber-950/20 border border-rose-500/30 rounded-xl flex items-start gap-2.5 text-xs shadow-[0_0_20px_rgba(244,63,94,0.1)]">
+              <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 animate-pulse" />
               <div>
-                <h4 className="font-semibold text-neutral-400 tracking-wide">Comms Blackout Alert</h4>
-                <p className="text-[10px] text-neutral-400/30 mt-0.5">NavIC degradation forecast index high over South-Asia.</p>
+                <h4 className="font-semibold text-amber-200 tracking-wide">Comms Blackout Alert</h4>
+                <p className="text-[10px] text-slate-300/80 mt-0.5 leading-relaxed">NavIC degradation forecast index elevated over South-Asia quadrant.</p>
               </div>
             </div>
           </div>
         </aside>
 
-        <main className="flex-1 overflow-y-auto p-6 bg-black">
+        <main className="flex-1 overflow-y-auto p-6 bg-transparent mission-grid-bg">
 
           {activeTab === 'console' && (
-            <div className="space-y-6">
+            <div className="space-y-6 animate-card-enter">
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 {[
-                  { label: 'Solar Hazard Index', value: shiScore.toFixed(2), valueClass: 'text-neutral-500', sub: <div className="w-full bg-neutral-950/20 rounded-full h-1.5 mt-1"><div className="bg-gradient-to-r from-neutral-900 via-neutral-500 to-neutral-400 h-1.5 rounded-full transition-all duration-1000" style={{ width: `${shiScore * 100}%` }} /></div>, badge: shiCategory },
-                  { label: 'GOES Nowcast Class', value: goesClass, valueClass: 'text-neutral-400', sub: <span className="text-[10px] text-neutral-400/30">Confidence bounds: +-8%</span> },
-                  { label: 'Time-to-Flare', value: '22', valueClass: 'text-neutral-400 text-3xl', sub: <span className="text-[10px] text-neutral-400/60">Dynamic lead-time optimization</span> },
-                  { label: 'Telemetry Source', value: 'Aditya-L1 L1', valueClass: 'text-neutral-400 text-lg', sub: <span className="text-[10px] text-neutral-400/30 font-mono">FITS / CDF synchronization</span> },
+                  { label: 'Solar Hazard Index', value: shiScore.toFixed(2), valueClass: 'text-amber-300', sub: <div className="w-full bg-slate-800/80 rounded-full h-2 mt-1 overflow-hidden"><div className="bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 h-2 rounded-full transition-all duration-1000 shadow-[0_0_10px_rgba(245,158,11,0.5)]" style={{ width: `${shiScore * 100}%` }} /></div>, badge: shiCategory },
+                  { label: 'GOES Nowcast Class', value: goesClass, valueClass: 'text-white', sub: <span className="text-[10px] text-slate-400 font-mono">Confidence bounds: ±8%</span> },
+                  { label: 'Time-to-Flare', value: '22m', valueClass: 'text-cyan-300 text-3xl', sub: <span className="text-[10px] text-cyan-400/80">Dynamic lead-time optimization</span> },
+                  { label: 'Telemetry Source', value: 'Aditya-L1 L1', valueClass: 'text-emerald-300 text-lg', sub: <span className="text-[10px] text-slate-400 font-mono">FITS / CDF synchronization</span> },
                 ].map((card, i) => (
-                  <div key={i} className="glass-card p-5 rounded-xl flex flex-col justify-between glow-white-border">
-                    <span className="text-[10px] text-neutral-400/40 font-medium tracking-widest uppercase">{card.label}</span>
+                  <div key={i} className="glass-card p-5 rounded-2xl flex flex-col justify-between animate-card-enter" style={{ animationDelay: `${i * 75}ms` }}>
+                    <span className="text-[10px] text-slate-400 font-semibold tracking-widest uppercase">{card.label}</span>
                     <div className="my-3 flex items-center justify-between">
                       <span className={`text-4xl font-extrabold font-mono tabular-nums ${card.valueClass}`}>{card.value}</span>
                       {card.badge && <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold border tracking-wider uppercase ${getCategoryBadge(card.badge)}`}>{card.badge}</span>}
@@ -709,15 +714,21 @@ export default function Dashboard() {
                 ))}
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="glass-panel p-6 rounded-xl border border-neutral-900/20 md:col-span-2 glow-white">
-                  <h3 className="text-sm font-bold text-neutral-400 tracking-widest uppercase mb-1">ISRO Geospatial Earth Impact</h3>
-                  <p className="text-[10px] text-neutral-400/30 mb-6">NavIC/D-layer absorption projection over South-Asia quadrant</p>
-                  <div className="relative bg-[#050505] rounded-xl border border-neutral-900/15 p-6 flex flex-col justify-center items-center h-72 overflow-hidden">
-                    <svg className="w-full h-56 opacity-40" fill="currentColor" viewBox="0 0 800 400">
-                      <path d="M120 80h100v100H120zM140 180h80v150h-80z" className="text-neutral-400/10" />
-                      <path d="M380 60h100v120H380zM390 180h90v160h-90z" className="text-neutral-400/10" />
-                      <path d="M500 40h180v160H500z" className="text-neutral-400/10" />
-                      <circle cx="560" cy="140" r="30" className="fill-neutral-500/20 stroke-neutral-500 stroke-2 animate-ping" />
+                <div className="glass-panel p-6 rounded-2xl md:col-span-2 glow-white relative overflow-hidden">
+                  <div className="scan-beam" />
+                  <div className="flex items-center justify-between mb-1">
+                    <h3 className="text-sm font-bold text-white tracking-widest uppercase">ISRO Geospatial Earth Impact</h3>
+                    <span className="px-2 py-0.5 text-[10px] font-mono rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">NAVIC-MONITOR</span>
+                  </div>
+                  <p className="text-[11px] text-slate-400 mb-6">NavIC / D-layer ionospheric absorption projection over South-Asia quadrant</p>
+                  <div className="relative bg-slate-950/80 rounded-xl border border-cyan-500/20 p-6 flex flex-col justify-center items-center h-72 overflow-hidden">
+                    <div className="scan-beam" />
+                    <svg className="w-full h-56" fill="currentColor" viewBox="0 0 800 400">
+                      <path d="M120 80h100v100H120zM140 180h80v150h-80z" className="text-slate-700/35" />
+                      <path d="M380 60h100v120H380zM390 180h90v160h-90z" className="text-slate-700/35" />
+                      <path d="M500 40h180v160H500z" className="text-slate-700/35" />
+                      <circle cx="560" cy="140" r="46" className="fill-cyan-500/10 stroke-cyan-400/40 stroke-1" />
+                      <circle cx="560" cy="140" r="30" className="fill-amber-500/20 stroke-amber-400 stroke-2 animate-ping" />
                       <circle cx="560" cy="140" r="10" className="fill-neutral-600" />
                     </svg>
                     <div className="absolute top-4 left-4 bg-black/80 border border-neutral-900/30 p-3 rounded-lg text-xs">
@@ -727,18 +738,18 @@ export default function Dashboard() {
                     </div>
                   </div>
                 </div>
-                <div className="glass-panel p-6 rounded-xl border border-neutral-900/20">
-                  <h3 className="text-sm font-bold text-neutral-400 tracking-widest uppercase mb-4">Operational Guidelines</h3>
+                <div className="glass-panel p-6 rounded-2xl">
+                  <h3 className="text-sm font-bold text-white tracking-widest uppercase mb-4">Operational Guidelines</h3>
                   <div className="space-y-3">
                     {[
-                      { title: 'GSAT GEO Satellites', action: 'Safing/Amber: Prepare backup gyro systems' },
-                      { title: 'NavIC Receivers', action: 'Scintillation active: auto-tracking mode' },
-                      { title: 'Aviation Transponders', action: 'Route redirection advisory on South-Asia' },
-                      { title: 'Power Grid Operators', action: 'Inductive current load warning S4=0.7' },
+                      { title: 'GSAT GEO Satellites', action: 'Safing/Amber: Prepare backup gyro systems', color: 'text-rose-400' },
+                      { title: 'NavIC Receivers', action: 'Scintillation active: auto-tracking mode', color: 'text-amber-400' },
+                      { title: 'Aviation Transponders', action: 'Route redirection advisory on South-Asia', color: 'text-orange-400' },
+                      { title: 'Power Grid Operators', action: 'Inductive current load warning S4=0.7', color: 'text-yellow-400' },
                     ].map((item, idx) => (
-                      <div key={idx} className="text-xs pb-3 border-b border-neutral-900/10">
-                        <div className="font-semibold text-neutral-400/80">{item.title}</div>
-                        <div className="text-[11px] mt-0.5 text-neutral-400/70">{item.action}</div>
+                      <div key={idx} className="text-xs pb-3 border-b border-slate-800/60 last:border-0">
+                        <div className={`font-semibold ${item.color}`}>{item.title}</div>
+                        <div className="text-[11px] mt-0.5 text-slate-400">{item.action}</div>
                       </div>
                     ))}
                   </div>
@@ -748,30 +759,47 @@ export default function Dashboard() {
           )}
 
           {activeTab === 'live' && (
-            <div className="space-y-6">
-              <div className="glass-panel p-6 rounded-xl border border-neutral-900/20 glow-white">
-                <h3 className="text-sm font-bold text-neutral-400 tracking-widest uppercase mb-6">Aditya-L1 Real-Time Sync</h3>
+            <div className="space-y-6 animate-card-enter">
+              <div className="glass-panel p-6 rounded-2xl glow-white relative overflow-hidden">
+                <div className="scan-beam" />
+                <div className="flex items-center justify-between mb-6">
+                  <h3 className="text-sm font-bold text-white tracking-widest uppercase">Aditya-L1 Real-Time Sync</h3>
+                  <span className="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold tracking-wider uppercase">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />LIVE
+                  </span>
+                </div>
                 <div className="h-96">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={fluxData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,0,0,0.06)" />
-                      <XAxis dataKey="time" stroke="rgba(255,255,255,0.25)" fontSize={10} tickLine={false} />
-                      <YAxis scale="log" domain={[1e-9, 1e-3]} stroke="rgba(255,255,255,0.25)" fontSize={10} tickFormatter={(v) => v.toExponential(0)} tickLine={false} />
-                      <Tooltip contentStyle={{ backgroundColor: '#0a0a0a', borderColor: 'rgba(255,0,0,0.2)', borderRadius: '8px', color: '#fff', fontSize: '11px' }} />
-                      <Area type="monotone" dataKey="softFlux" stroke="#ffffff" strokeWidth={2} fillOpacity={0.05} fill="#ffffff" name="SoLEXS" />
-                      <Area type="monotone" dataKey="hardFlux" stroke="#FF0000" strokeWidth={1.5} fillOpacity={0.08} fill="#FF0000" name="HEL1OS" />
+                      <defs>
+                        <linearGradient id="softFluxGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="5%" stopColor="#22d3ee" stopOpacity={0.3} />
+                          <stop offset="95%" stopColor="#22d3ee" stopOpacity={0} />
+                        </linearGradient>
+                        <linearGradient id="hardFluxGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.3} />
+                          <stop offset="95%" stopColor="#f59e0b" stopOpacity={0} />
+                        </linearGradient>
+                      </defs>
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.08)" />
+                      <XAxis dataKey="time" stroke="rgba(148,163,184,0.3)" fontSize={10} tickLine={false} />
+                      <YAxis scale="log" domain={[1e-9, 1e-3]} stroke="rgba(148,163,184,0.3)" fontSize={10} tickFormatter={(v) => v.toExponential(0)} tickLine={false} />
+                      <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: 'rgba(34,211,238,0.2)', borderRadius: '10px', color: '#e2e8f0', fontSize: '11px' }} />
+                      <Area type="monotone" dataKey="softFlux" stroke="#22d3ee" strokeWidth={2} fillOpacity={1} fill="url(#softFluxGrad)" name="SoLEXS" />
+                      <Area type="monotone" dataKey="hardFlux" stroke="#f59e0b" strokeWidth={1.5} fillOpacity={1} fill="url(#hardFluxGrad)" name="HEL1OS" />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
               </div>
-              <div className="glass-panel p-6 rounded-xl border border-neutral-900/20">
-                <h3 className="text-sm font-bold text-neutral-400 tracking-widest uppercase mb-4">Feature Importance - XAI</h3>
+              <div className="glass-panel p-6 rounded-2xl">
+                <h3 className="text-sm font-bold text-white tracking-widest uppercase mb-4">Feature Importance — XAI</h3>
                 <div className="h-48">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={defaultXAIImportance} layout="vertical">
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,0,0,0.06)" />
-                      <XAxis type="number" stroke="rgba(255,255,255,0.25)" fontSize={10} tickLine={false} />
-                      <YAxis type="category" dataKey="name" stroke="rgba(255,255,255,0.25)" fontSize={10} width={200} tickLine={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.08)" />
+                      <XAxis type="number" stroke="rgba(148,163,184,0.3)" fontSize={10} tickLine={false} />
+                      <YAxis type="category" dataKey="name" stroke="rgba(148,163,184,0.3)" fontSize={10} width={200} tickLine={false} />
+                      <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: 'rgba(34,211,238,0.2)', borderRadius: '10px', color: '#e2e8f0', fontSize: '11px' }} />
                       <Bar dataKey="value" radius={[0, 4, 4, 0]}>
                         {defaultXAIImportance.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
                       </Bar>
@@ -783,52 +811,55 @@ export default function Dashboard() {
           )}
 
           {activeTab === 'vision' && (
-            <div className="space-y-6">
+            <div className="space-y-6 animate-card-enter">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-base font-bold text-neutral-400 tracking-widest uppercase">Solar Vision Prediction Module</h2>
-                  <p className="text-[10px] text-neutral-400/30 mt-0.5">Multimodal ConvLSTM + ResNet50 Encoder · Cross-Modal Fusion · GradCAM XAI · SSIM/FID/PSNR Metrics</p>
+                  <h2 className="text-base font-bold text-white tracking-widest uppercase">Solar Vision Prediction Module</h2>
+                  <p className="text-[10px] text-slate-400 mt-0.5">Multimodal ConvLSTM + ResNet50 Encoder · Cross-Modal Fusion · GradCAM XAI · SSIM/FID/PSNR Metrics</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <select id="instrument-select" value={selectedInstrument} onChange={e => setSelectedInstrument(e.target.value)}
-                    className="bg-[#0a0a0a] border border-neutral-900/30 text-neutral-400/70 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-neutral-500/50">
+                    className="bg-slate-900/80 border border-slate-700/60 text-slate-300 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-cyan-400/50 transition-colors">
                     {['SDO AIA 304A', 'SDO AIA 171A', 'SDO HMI Magnetogram', 'SOHO LASCO C2', 'Aditya-L1 SoLEXS'].map(inst => <option key={inst}>{inst}</option>)}
                   </select>
                   <select id="horizon-select" value={predictionHorizon} onChange={e => setPredictionHorizon(e.target.value)}
-                    className="bg-[#0a0a0a] border border-neutral-900/30 text-neutral-400/70 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-neutral-500/50">
+                    className="bg-slate-900/80 border border-slate-700/60 text-slate-300 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-cyan-400/50 transition-colors">
                     {['+30min', '+1h', '+3h', '+6h', '+12h', '+24h'].map(h => <option key={h}>{h}</option>)}
                   </select>
                   <button id="run-prediction-btn" onClick={runVisionPrediction} disabled={isRunningPrediction}
-                    className={`flex items-center gap-2 px-5 py-2 rounded-lg text-xs font-bold tracking-widest uppercase transition-all ${
-                      isRunningPrediction ? 'bg-neutral-950/40 text-neutral-400/50 cursor-not-allowed' : 'bg-neutral-600 hover:bg-neutral-700 text-neutral-400 glow-white-strong'
+                    className={`relative overflow-hidden flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-bold tracking-widest uppercase transition-all ${
+                      isRunningPrediction ? 'bg-slate-800/60 text-slate-500 cursor-not-allowed' : 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 shadow-[0_0_20px_rgba(34,211,238,0.3)] hover:shadow-[0_0_30px_rgba(34,211,238,0.5)]'
                     }`}>
-                    {isRunningPrediction ? <><RefreshCw className="w-4 h-4 animate-spin" /> Running...</> : <><Zap className="w-4 h-4" /> Run Prediction</>}
+                    {!isRunningPrediction && <span className="animate-shimmer absolute inset-0" />}
+                    {isRunningPrediction ? <><RefreshCw className="w-4 h-4 animate-spin" />Running...</> : <><Zap className="w-4 h-4" />Run Prediction</>}
                   </button>
                 </div>
               </div>
 
               {/* Solar Data Upload & Flare Origination Prediction Panel */}
-              <div className="glass-panel p-6 rounded-xl border border-neutral-900/40 glow-white">
+              <div className="glass-panel p-6 rounded-2xl glow-white relative overflow-hidden">
+                <div className="scan-beam" />
                 <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <Sparkles className="w-5 h-5 text-yellow-400 animate-pulse" />
-                      <h3 className="text-sm font-bold text-neutral-400 tracking-widest uppercase">
+                      <Sparkles className="w-5 h-5 text-amber-400 animate-pulse" />
+                      <h3 className="text-sm font-bold text-white tracking-widest uppercase">
                         Upload Solar Data for Instant Flare Origination Prediction
                       </h3>
                     </div>
-                    <p className="text-xs text-neutral-400/60 leading-relaxed">
-                      Upload any Solar Image (<code className="text-neutral-400 font-mono">.fits, .png, .jpg, .tiff</code>) or Time-Series Telemetry (<code className="text-neutral-400 font-mono">.csv, .json</code>). The AstroNova AI model will immediately analyze magnetic reconnection and predict next flare origination timing, GOES class, active region, and Earth impact.
+                    <p className="text-xs text-slate-400 leading-relaxed">
+                      Upload any Solar Image (<code className="text-cyan-300 font-mono">.fits, .png, .jpg, .tiff</code>) or Time-Series Telemetry (<code className="text-cyan-300 font-mono">.csv, .json</code>). The AstroNova AI model will immediately analyze magnetic reconnection and predict next flare origination timing, GOES class, active region, and Earth impact.
                     </p>
                   </div>
                   <div className="w-full lg:w-auto flex flex-col sm:flex-row items-center gap-3">
-                    <label className={`cursor-pointer flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl border font-bold text-xs tracking-wider uppercase transition-all duration-300 ${
-                      isUploading ? 'bg-neutral-950/40 border-neutral-500/40 text-neutral-400' : 'bg-neutral-600 hover:bg-neutral-700 border-neutral-400 text-white glow-white-strong'
+                    <label className={`relative overflow-hidden cursor-pointer flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl font-bold text-xs tracking-wider uppercase transition-all duration-300 ${
+                      isUploading ? 'bg-slate-800/60 border border-slate-700/40 text-slate-500' : 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 border-0 shadow-[0_0_20px_rgba(34,211,238,0.35)] hover:shadow-[0_0_35px_rgba(34,211,238,0.55)]'
                     }`}>
+                      {!isUploading && <span className="animate-shimmer absolute inset-0" />}
                       {isUploading ? (
-                        <><RefreshCw className="w-4 h-4 animate-spin" /> Ingesting &amp; Predicting...</>
+                        <><RefreshCw className="w-4 h-4 animate-spin" />Ingesting &amp; Predicting...</>
                       ) : (
-                        <><Upload className="w-4 h-4" /> Upload Solar Data File</>
+                        <><Upload className="w-4 h-4" />Upload Solar Data File</>
                       )}
                       <input type="file" accept=".jpg,.jpeg,.png,.fits,.tiff,.csv,.json,.txt" onChange={handleFileUpload} className="hidden" />
                     </label>
@@ -836,52 +867,52 @@ export default function Dashboard() {
                 </div>
 
                 {uploadResult && (
-                  <div className="mt-6 border-t border-neutral-900/30 pt-6 space-y-6">
+                  <div className="mt-6 border-t border-slate-800/60 pt-6 space-y-6">
                     {/* Header Banner */}
-                    <div className="flex items-center justify-between bg-neutral-950/30 border border-neutral-500/30 p-4 rounded-xl">
+                    <div className="flex items-center justify-between bg-emerald-500/10 border border-emerald-400/30 p-4 rounded-xl">
                       <div className="flex items-center gap-3">
-                        <CheckCircle className="w-6 h-6 text-neutral-400 shrink-0" />
+                        <CheckCircle className="w-6 h-6 text-emerald-400 shrink-0" />
                         <div>
-                          <h4 className="text-xs font-bold text-neutral-400 uppercase tracking-widest">
+                          <h4 className="text-xs font-bold text-emerald-300 uppercase tracking-widest">
                             Solar Analysis Complete: {uploadResult.filename}
                           </h4>
-                          <p className="text-[10px] text-neutral-400/40 font-mono mt-0.5">
+                          <p className="text-[10px] text-slate-400 font-mono mt-0.5">
                             Payload Type: {uploadResult.file_type} · Ingested at {uploadResult.processed_at?.slice(11, 19)} UTC
                           </p>
                         </div>
                       </div>
-                      <span className="px-3 py-1 bg-neutral-600/30 border border-neutral-500 text-neutral-300 text-xs font-bold font-mono rounded-full">
+                      <span className="px-3 py-1 bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold font-mono rounded-full">
                         {uploadResult.predicted_flare?.goes_class} EST
                       </span>
                     </div>
 
                     {/* Origination & Impact Details Grid */}
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                      <div className="bg-black/50 p-4 rounded-xl border border-neutral-900/20 glow-white-border">
-                        <span className="text-[10px] text-neutral-400/40 tracking-widest uppercase block mb-1">Next Flare Origination Window</span>
-                        <div className="text-2xl font-bold font-mono text-neutral-400 my-1">{uploadResult.next_flare_origination?.estimated_window}</div>
-                        <span className="text-[10px] text-neutral-400/40 font-mono">Confidence: {(uploadResult.next_flare_origination?.precursor_confidence * 100).toFixed(0)}%</span>
+                      <div className="glass-card p-4 rounded-xl">
+                        <span className="text-[10px] text-slate-400 tracking-widest uppercase block mb-1">Next Flare Origination Window</span>
+                        <div className="text-2xl font-bold font-mono text-cyan-300 my-1">{uploadResult.next_flare_origination?.estimated_window}</div>
+                        <span className="text-[10px] text-slate-400 font-mono">Confidence: {(uploadResult.next_flare_origination?.precursor_confidence * 100).toFixed(0)}%</span>
                       </div>
-                      <div className="bg-black/50 p-4 rounded-xl border border-neutral-900/20 glow-white-border">
-                        <span className="text-[10px] text-neutral-400/40 tracking-widest uppercase block mb-1">Predicted GOES Class</span>
-                        <div className="text-3xl font-extrabold font-mono text-yellow-400 my-1">{uploadResult.predicted_flare?.goes_class}</div>
-                        <span className="text-[10px] text-neutral-400/40 font-mono">Flux: {uploadResult.predicted_flare?.peak_soft_xray_flux_w_m2?.toExponential(2)} W/m²</span>
+                      <div className="glass-card p-4 rounded-xl">
+                        <span className="text-[10px] text-slate-400 tracking-widest uppercase block mb-1">Predicted GOES Class</span>
+                        <div className="text-3xl font-extrabold font-mono text-amber-400 my-1">{uploadResult.predicted_flare?.goes_class}</div>
+                        <span className="text-[10px] text-slate-400 font-mono">Flux: {uploadResult.predicted_flare?.peak_soft_xray_flux_w_m2?.toExponential(2)} W/m²</span>
                       </div>
-                      <div className="bg-black/50 p-4 rounded-xl border border-neutral-900/20 glow-white-border">
-                        <span className="text-[10px] text-neutral-400/40 tracking-widest uppercase block mb-1">Active Region Origin</span>
-                        <div className="text-xl font-bold font-mono text-neutral-400 my-1">{uploadResult.active_region?.id}</div>
-                        <span className="text-[10px] text-neutral-400/40 font-mono">Coords: {uploadResult.active_region?.coordinates?.heliodetic} ({uploadResult.active_region?.magnetic_complexity})</span>
+                      <div className="glass-card p-4 rounded-xl">
+                        <span className="text-[10px] text-slate-400 tracking-widest uppercase block mb-1">Active Region Origin</span>
+                        <div className="text-xl font-bold font-mono text-white my-1">{uploadResult.active_region?.id}</div>
+                        <span className="text-[10px] text-slate-400 font-mono">Coords: {uploadResult.active_region?.coordinates?.heliodetic} ({uploadResult.active_region?.magnetic_complexity})</span>
                       </div>
-                      <div className="bg-black/50 p-4 rounded-xl border border-neutral-900/20 glow-white-border">
-                        <span className="text-[10px] text-neutral-400/40 tracking-widest uppercase block mb-1">Earth Impact &amp; CME Arrival</span>
-                        <div className="text-lg font-bold font-mono text-neutral-400 my-1">{uploadResult.earth_impact?.radio_blackout_scale}</div>
-                        <span className="text-[10px] text-neutral-400/40 font-mono">CME ETA: ~{uploadResult.earth_impact?.cme_estimated_arrival_hours}h ({uploadResult.earth_impact?.cme_speed_km_s} km/s)</span>
+                      <div className="glass-card p-4 rounded-xl">
+                        <span className="text-[10px] text-slate-400 tracking-widest uppercase block mb-1">Earth Impact &amp; CME Arrival</span>
+                        <div className="text-lg font-bold font-mono text-rose-400 my-1">{uploadResult.earth_impact?.radio_blackout_scale}</div>
+                        <span className="text-[10px] text-slate-400 font-mono">CME ETA: ~{uploadResult.earth_impact?.cme_estimated_arrival_hours}h ({uploadResult.earth_impact?.cme_speed_km_s} km/s)</span>
                       </div>
                     </div>
 
                     {/* Summary Advisory Text */}
-                    <div className="p-4 bg-[#0a0a0a] border border-neutral-900/20 rounded-xl text-xs text-neutral-400/80 leading-relaxed font-mono">
-                      <span className="text-neutral-400 font-bold">Space Weather Executive Summary: </span>
+                    <div className="p-4 bg-slate-950/60 border border-slate-800/60 rounded-xl text-xs text-slate-300 leading-relaxed font-mono">
+                      <span className="text-cyan-300 font-bold">Space Weather Executive Summary: </span>
                       {uploadResult.summary_advisory}
                     </div>
                   </div>
@@ -890,11 +921,11 @@ export default function Dashboard() {
 
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="glass-panel p-5 rounded-xl border border-neutral-900/20 glow-white flex flex-col items-center gap-4">
+                <div className="glass-panel p-5 rounded-2xl glow-white flex flex-col items-center gap-4">
                   <div className="flex items-center justify-between w-full">
                     <div>
-                      <h3 className="text-xs font-bold text-neutral-400 tracking-widest uppercase">Live Solar Disc</h3>
-                      <p className="text-[10px] text-neutral-400/30 mt-0.5">{selectedInstrument}</p>
+                      <h3 className="text-xs font-bold text-white tracking-widest uppercase">Live Solar Disc</h3>
+                      <p className="text-[10px] text-slate-400 mt-0.5">{selectedInstrument}</p>
                     </div>
                     <div className={`px-2 py-1 rounded-full text-[9px] font-bold border tracking-wider uppercase ${getCategoryBadge(shiCategory)}`}>{shiCategory}</div>
                   </div>
@@ -902,22 +933,22 @@ export default function Dashboard() {
                     <SolarDisc flareProb={flareProb} phase={lifecyclePhase} />
                     <div className="absolute top-2 right-2 flex flex-col gap-1">
                       {ACTIVE_REGIONS.map(ar => (
-                        <div key={ar.id} className="bg-black/80 border border-neutral-900/30 px-2 py-1 rounded text-[9px]">
-                          <span className="text-neutral-400 font-mono">{ar.id}</span>
-                          <span className="text-neutral-400/40 ml-1">{ar.arClass}</span>
+                        <div key={ar.id} className="bg-slate-950/80 border border-slate-700/40 px-2 py-1 rounded text-[9px]">
+                          <span className="text-cyan-300 font-mono">{ar.id}</span>
+                          <span className="text-slate-400 ml-1">{ar.arClass}</span>
                         </div>
                       ))}
                     </div>
                   </div>
-                  <div className="w-full border-t border-neutral-900/20 pt-3">
-                    <p className="text-[10px] text-neutral-400/30 tracking-widest uppercase mb-2">Active Regions</p>
+                  <div className="w-full border-t border-slate-800/60 pt-3">
+                    <p className="text-[10px] text-slate-400 tracking-widest uppercase mb-2">Active Regions</p>
                     <div className="space-y-1.5">
                       {ACTIVE_REGIONS.map((ar, i) => (
                         <div key={ar.id} className="flex items-center justify-between text-[10px]">
-                          <span className={`font-mono ${i === 0 ? 'text-neutral-400' : 'text-neutral-400/50'}`}>{ar.id}</span>
-                          <span className="text-neutral-400/40">{ar.arClass}</span>
-                          <span className="text-neutral-400/30">{ar.area} uH</span>
-                          <span className={`font-bold ${i === 0 ? 'text-neutral-400' : 'text-neutral-400/40'}`}>{ar.hale}</span>
+                          <span className={`font-mono ${i === 0 ? 'text-cyan-300' : 'text-slate-500'}`}>{ar.id}</span>
+                          <span className="text-slate-400">{ar.arClass}</span>
+                          <span className="text-slate-500">{ar.area} uH</span>
+                          <span className={`font-bold ${i === 0 ? 'text-amber-400' : 'text-slate-600'}`}>{ar.hale}</span>
                         </div>
                       ))}
                     </div>
@@ -925,23 +956,23 @@ export default function Dashboard() {
                 </div>
 
                 <div className="flex flex-col gap-4">
-                  <div className="glass-card p-5 rounded-xl glow-white-border">
+                  <div className="glass-card p-5 rounded-2xl">
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-[10px] text-neutral-400/40 tracking-widest uppercase">Flare Probability ({predictionHorizon})</span>
-                      <span className={`text-[10px] font-bold ${flareProb > 0.7 ? 'text-neutral-400' : flareProb > 0.4 ? 'text-yellow-400' : 'text-neutral-400/50'}`}>
+                      <span className="text-[10px] text-slate-400 tracking-widest uppercase">Flare Probability ({predictionHorizon})</span>
+                      <span className={`text-[10px] font-bold ${flareProb > 0.7 ? 'text-rose-400' : flareProb > 0.4 ? 'text-amber-400' : 'text-emerald-400'}`}>
                         {flareProb > 0.7 ? 'HIGH RISK' : flareProb > 0.4 ? 'MODERATE' : 'LOW'}
                       </span>
                     </div>
-                    <div className="text-5xl font-extrabold text-neutral-400 font-mono tabular-nums mb-3">{(flareProb * 100).toFixed(1)}%</div>
-                    <div className="w-full bg-neutral-950/20 rounded-full h-3 overflow-hidden">
-                      <div className="h-3 rounded-full transition-all duration-1000" style={{ width: `${flareProb * 100}%`, background: 'linear-gradient(90deg, #7f0000, #cc0000, #ff4400)' }} />
+                    <div className={`text-5xl font-extrabold font-mono tabular-nums mb-3 ${flareProb > 0.7 ? 'text-rose-400' : flareProb > 0.4 ? 'text-amber-400' : 'text-emerald-400'}`}>{(flareProb * 100).toFixed(1)}%</div>
+                    <div className="w-full bg-slate-800/80 rounded-full h-3 overflow-hidden">
+                      <div className="h-3 rounded-full transition-all duration-1000 shadow-[0_0_10px_rgba(34,211,238,0.4)]" style={{ width: `${flareProb * 100}%`, background: 'linear-gradient(90deg,#10b981,#f59e0b,#f43f5e)' }} />
                     </div>
-                    <div className="flex justify-between text-[9px] text-neutral-400/20 mt-1"><span>Low</span><span>Moderate</span><span>High</span><span>Extreme</span></div>
+                    <div className="flex justify-between text-[9px] text-slate-500 mt-1"><span>Low</span><span>Moderate</span><span>High</span><span>Extreme</span></div>
                   </div>
-                  <div className="glass-card p-5 rounded-xl glow-white-border">
+                  <div className="glass-card p-5 rounded-2xl">
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-[10px] text-neutral-400/40 tracking-widest uppercase">Image Quality Metrics</span>
-                      <span className={`text-[9px] px-2 py-0.5 rounded-full border ${predictionComplete ? 'text-neutral-400 border-neutral-400/30 bg-neutral-900/20' : 'text-neutral-400/30 border-neutral-500/20'}`}>{predictionComplete ? 'VALIDATED' : 'PENDING'}</span>
+                      <span className="text-[10px] text-slate-400 tracking-widest uppercase">Image Quality Metrics</span>
+                      <span className={`text-[9px] px-2 py-0.5 rounded-full border ${predictionComplete ? 'text-emerald-300 border-emerald-400/30 bg-emerald-500/10' : 'text-slate-500 border-slate-700/30'}`}>{predictionComplete ? 'VALIDATED' : 'PENDING'}</span>
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       {[
@@ -950,70 +981,70 @@ export default function Dashboard() {
                         { label: 'MAE', value: visionMetrics.mae.toFixed(4), good: visionMetrics.mae < 0.05, unit: '' },
                         { label: 'FID', value: visionMetrics.fid.toFixed(1), good: visionMetrics.fid < 20, unit: '' },
                       ].map(m => (
-                        <div key={m.label} className="bg-black/40 rounded-lg p-3 border border-neutral-900/10">
-                          <div className="text-[9px] text-neutral-400/30 tracking-widest uppercase mb-1">{m.label}</div>
-                          <div className={`text-xl font-bold font-mono tabular-nums ${m.good ? 'text-neutral-400' : 'text-neutral-400'}`}>{m.value}<span className="text-xs text-neutral-400/30">{m.unit}</span></div>
+                        <div key={m.label} className="bg-slate-950/60 rounded-xl p-3 border border-slate-800/60">
+                          <div className="text-[9px] text-slate-400 tracking-widest uppercase mb-1">{m.label}</div>
+                          <div className={`text-xl font-bold font-mono tabular-nums ${m.good ? 'text-emerald-300' : 'text-amber-400'}`}>{m.value}<span className="text-xs text-slate-500">{m.unit}</span></div>
                         </div>
                       ))}
                     </div>
                   </div>
-                  <div className="glass-card p-5 rounded-xl glow-white-border flex items-center gap-5">
+                  <div className="glass-card p-5 rounded-2xl flex items-center gap-5">
                     <div style={{ width: 120, height: 120, flexShrink: 0 }}>
                       <UncertaintyRing confidence={visionMetrics.mcDropout} imageSrc={xaiImages.uncertainty} />
                     </div>
                     <div className="flex-1">
-                      <p className="text-[10px] text-neutral-400/40 tracking-widest uppercase mb-2">MC-Dropout Uncertainty</p>
-                      <p className="text-xs text-neutral-400/60 leading-relaxed">Monte Carlo Dropout with <span className="text-neutral-400 font-semibold">5 stochastic passes</span>. Variance-based epistemic uncertainty estimation.</p>
+                      <p className="text-[10px] text-slate-400 tracking-widest uppercase mb-2">MC-Dropout Uncertainty</p>
+                      <p className="text-xs text-slate-400 leading-relaxed">Monte Carlo Dropout with <span className="text-cyan-300 font-semibold">5 stochastic passes</span>. Variance-based epistemic uncertainty estimation.</p>
                       <div className="mt-3 flex gap-2 text-[9px]">
-                        <span className="px-2 py-1 bg-neutral-950/40 border border-neutral-900/30 rounded text-neutral-400 font-mono">sigma^2 = {(1 - visionMetrics.mcDropout).toFixed(4)}</span>
-                        <span className="px-2 py-1 bg-neutral-950/20 border border-neutral-500/20 rounded text-neutral-400/40">passes: 5</span>
+                        <span className="px-2 py-1 bg-slate-900/60 border border-slate-700/40 rounded text-cyan-300 font-mono">sigma^2 = {(1 - visionMetrics.mcDropout).toFixed(4)}</span>
+                        <span className="px-2 py-1 bg-slate-950/40 border border-slate-800/40 rounded text-slate-400">passes: 5</span>
                       </div>
                     </div>
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-4">
-                  <div className="glass-panel p-5 rounded-xl border border-neutral-900/20 flex-1">
-                    <h3 className="text-xs font-bold text-neutral-400 tracking-widest uppercase mb-1">Explainability Maps</h3>
-                    <p className="text-[10px] text-neutral-400/30 mb-4">GradCAM · Cross-Attention · Uncertainty</p>
+                  <div className="glass-panel p-5 rounded-2xl flex-1">
+                    <h3 className="text-xs font-bold text-white tracking-widest uppercase mb-1">Explainability Maps</h3>
+                    <p className="text-[10px] text-slate-400 mb-4">GradCAM · Cross-Attention · Uncertainty</p>
                     <div className="flex gap-1 mb-4">
                       {(['gradcam', 'attention', 'uncertainty'] as const).map(layer => (
                         <button key={layer} id={`xai-${layer}-btn`} onClick={() => setActiveXAILayer(layer)}
-                          className={`flex-1 py-1.5 rounded text-[9px] font-bold tracking-wider uppercase transition-all ${
-                            activeXAILayer === layer ? 'bg-neutral-600 text-neutral-400' : 'bg-neutral-950/20 text-neutral-400/30 hover:text-neutral-400/60'
+                          className={`flex-1 py-1.5 rounded-lg text-[9px] font-bold tracking-wider uppercase transition-all ${
+                            activeXAILayer === layer ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40' : 'bg-slate-900/40 text-slate-500 hover:text-slate-300 border border-slate-800/40'
                           }`}>
                           {layer === 'gradcam' ? 'GradCAM' : layer === 'attention' ? 'Attention' : 'Uncertainty'}
                         </button>
                       ))}
                     </div>
-                    <div className="relative w-full overflow-hidden rounded-lg border border-neutral-900/20" style={{ height: 200 }}>
+                    <div className="relative w-full overflow-hidden rounded-xl border border-slate-800/60" style={{ height: 200 }}>
                       <GradCAMMap intensity={flareProb * 0.9 + 0.1} imageSrc={activeXAILayer === 'gradcam' ? xaiImages.gradcam : activeXAILayer === 'attention' ? xaiImages.attention : xaiImages.uncertainty} />
-                      <div className="absolute bottom-2 left-2 text-[9px] text-neutral-400/40 bg-black/70 px-2 py-0.5 rounded">
+                      <div className="absolute bottom-2 left-2 text-[9px] text-slate-300 bg-slate-950/80 px-2 py-0.5 rounded">
                         {activeXAILayer === 'gradcam' && 'Grad-weighted Class Activation Map'}
                         {activeXAILayer === 'attention' && 'Cross-Modal Attention Weights'}
                         {activeXAILayer === 'uncertainty' && 'Epistemic Uncertainty Heatmap'}
                       </div>
-                      <div className="absolute top-2 right-2 text-[9px] text-neutral-400 bg-black/70 px-2 py-0.5 rounded font-mono">MAX: {(visionMetrics.gradcamMax * 100).toFixed(0)}%</div>
+                      <div className="absolute top-2 right-2 text-[9px] text-cyan-300 bg-slate-950/80 px-2 py-0.5 rounded font-mono">MAX: {(visionMetrics.gradcamMax * 100).toFixed(0)}%</div>
                     </div>
                     <div className="mt-2 flex items-center gap-2">
-                      <span className="text-[9px] text-neutral-400/20">0%</span>
-                      <div className="flex-1 h-1.5 rounded-full" style={{ background: 'linear-gradient(90deg, #000, #7f0000, #ff4400, #ffcc00)' }} />
-                      <span className="text-[9px] text-neutral-400/20">100%</span>
+                      <span className="text-[9px] text-slate-500">0%</span>
+                      <div className="flex-1 h-1.5 rounded-full" style={{ background: 'linear-gradient(90deg,#10b981,#f59e0b,#f43f5e)' }} />
+                      <span className="text-[9px] text-slate-500">100%</span>
                     </div>
                   </div>
-                  <div className="glass-card p-5 rounded-xl glow-white-border">
-                    <p className="text-[10px] text-neutral-400/40 tracking-widest uppercase mb-3">Fusion Module Status</p>
+                  <div className="glass-card p-5 rounded-2xl">
+                    <p className="text-[10px] text-slate-400 tracking-widest uppercase mb-3">Fusion Module Status</p>
                     <div className="space-y-2">
                       {[
-                        { label: 'ResNet50 Spatial Encoder', status: 'ACTIVE', color: 'text-neutral-400' },
-                        { label: 'ConvLSTM Temporal (T=5)', status: 'ACTIVE', color: 'text-neutral-400' },
-                        { label: 'Physics Encoder (15-dim)', status: 'ACTIVE', color: 'text-neutral-400' },
-                        { label: 'Cross-Attn Fusion (4-head)', status: 'ACTIVE', color: 'text-neutral-400' },
-                        { label: 'U-Net Decoder', status: 'ACTIVE', color: 'text-neutral-400' },
-                        { label: 'Diffusion Refinement', status: 'STANDBY', color: 'text-yellow-600' },
+                        { label: 'ResNet50 Spatial Encoder', status: 'ACTIVE', color: 'text-emerald-400' },
+                        { label: 'ConvLSTM Temporal (T=5)', status: 'ACTIVE', color: 'text-emerald-400' },
+                        { label: 'Physics Encoder (15-dim)', status: 'ACTIVE', color: 'text-emerald-400' },
+                        { label: 'Cross-Attn Fusion (4-head)', status: 'ACTIVE', color: 'text-emerald-400' },
+                        { label: 'U-Net Decoder', status: 'ACTIVE', color: 'text-emerald-400' },
+                        { label: 'Diffusion Refinement', status: 'STANDBY', color: 'text-amber-400' },
                       ].map(item => (
                         <div key={item.label} className="flex items-center justify-between text-[10px]">
-                          <span className="text-neutral-400/50">{item.label}</span>
+                          <span className="text-slate-400">{item.label}</span>
                           <span className={`font-bold font-mono ${item.color}`}>{item.status}</span>
                         </div>
                       ))}
@@ -1022,65 +1053,67 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              <div className="glass-panel p-6 rounded-xl border border-neutral-900/20">
+              <div className="glass-panel p-6 rounded-2xl relative overflow-hidden">
+                <div className="scan-beam" />
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="text-sm font-bold text-neutral-400 tracking-widest uppercase">Multi-Horizon Prediction Timeline</h3>
-                    <p className="text-[10px] text-neutral-400/30 mt-0.5">Flare probability, model confidence, and SSIM across forecast windows</p>
+                    <h3 className="text-sm font-bold text-white tracking-widest uppercase">Multi-Horizon Prediction Timeline</h3>
+                    <p className="text-[10px] text-slate-400 mt-0.5">Flare probability, model confidence, and SSIM across forecast windows</p>
                   </div>
                 </div>
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={predTimeline}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,0,0,0.06)" />
-                      <XAxis dataKey="label" stroke="rgba(255,255,255,0.25)" fontSize={10} tickLine={false} />
-                      <YAxis domain={[0, 1]} stroke="rgba(255,255,255,0.25)" fontSize={10} tickLine={false} tickFormatter={v => `${(v * 100).toFixed(0)}%`} />
-                      <Tooltip contentStyle={{ backgroundColor: '#0a0a0a', borderColor: 'rgba(255,0,0,0.2)', borderRadius: '8px', color: '#fff', fontSize: '11px' }} formatter={(val: any) => `${(Number(val) * 100).toFixed(1)}%`} />
-                      <Line type="monotone" dataKey="flareProbability" stroke="#FF0000" strokeWidth={2.5} dot={{ fill: '#FF0000', r: 4 }} name="Flare Probability" />
-                      <Line type="monotone" dataKey="confidence" stroke="#ff8c00" strokeWidth={2} dot={{ fill: '#ff8c00', r: 3 }} strokeDasharray="5 3" name="Confidence" />
-                      <Line type="monotone" dataKey="ssim" stroke="rgba(255,255,255,0.4)" strokeWidth={1.5} dot={{ fill: '#fff', r: 2.5 }} strokeDasharray="3 4" name="SSIM" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.08)" />
+                      <XAxis dataKey="label" stroke="rgba(148,163,184,0.3)" fontSize={10} tickLine={false} />
+                      <YAxis domain={[0, 1]} stroke="rgba(148,163,184,0.3)" fontSize={10} tickLine={false} tickFormatter={v => `${(v * 100).toFixed(0)}%`} />
+                      <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: 'rgba(34,211,238,0.2)', borderRadius: '10px', color: '#e2e8f0', fontSize: '11px' }} formatter={(val: any) => `${(Number(val) * 100).toFixed(1)}%`} />
+                      <Line type="monotone" dataKey="flareProbability" stroke="#f43f5e" strokeWidth={2.5} dot={{ fill: '#f43f5e', r: 4 }} name="Flare Probability" />
+                      <Line type="monotone" dataKey="confidence" stroke="#f59e0b" strokeWidth={2} dot={{ fill: '#f59e0b', r: 3 }} strokeDasharray="5 3" name="Confidence" />
+                      <Line type="monotone" dataKey="ssim" stroke="#22d3ee" strokeWidth={1.5} dot={{ fill: '#22d3ee', r: 2.5 }} strokeDasharray="3 4" name="SSIM" />
+                      <Legend iconSize={8} wrapperStyle={{ fontSize: 10, color: 'rgba(148,163,184,0.6)' }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="glass-panel p-6 rounded-xl border border-neutral-900/20">
-                  <h3 className="text-xs font-bold text-neutral-400 tracking-widest uppercase mb-1">Cross-Instrument Performance</h3>
-                  <p className="text-[10px] text-neutral-400/30 mb-4">Normalized metric comparison — SDO, SOHO, Aditya-L1</p>
+                <div className="glass-panel p-6 rounded-2xl">
+                  <h3 className="text-xs font-bold text-white tracking-widest uppercase mb-1">Cross-Instrument Performance</h3>
+                  <p className="text-[10px] text-slate-400 mb-4">Normalized metric comparison — SDO, SOHO, Aditya-L1</p>
                   <div className="h-56">
                     <ResponsiveContainer width="100%" height="100%">
                       <RadarChart data={radarData}>
-                        <PolarGrid stroke="rgba(255,0,0,0.1)" />
-                        <PolarAngleAxis dataKey="metric" tick={{ fill: 'rgba(255,255,255,0.4)', fontSize: 10 }} />
+                        <PolarGrid stroke="rgba(34,211,238,0.12)" />
+                        <PolarAngleAxis dataKey="metric" tick={{ fill: 'rgba(148,163,184,0.5)', fontSize: 10 }} />
                         <PolarRadiusAxis angle={90} domain={[0, 100]} tick={false} />
-                        <Radar name="SDO" dataKey="SDO" stroke="#FF0000" fill="#FF0000" fillOpacity={0.12} strokeWidth={2} />
-                        <Radar name="SOHO" dataKey="SOHO" stroke="#ff6600" fill="#ff6600" fillOpacity={0.08} strokeWidth={1.5} strokeDasharray="4 2" />
-                        <Radar name="Aditya-L1" dataKey="AdityaL1" stroke="#ffaa00" fill="#ffaa00" fillOpacity={0.08} strokeWidth={1.5} strokeDasharray="2 3" />
-                        <Legend iconSize={8} wrapperStyle={{ fontSize: 10, color: 'rgba(255,255,255,0.4)' }} />
+                        <Radar name="SDO" dataKey="SDO" stroke="#f43f5e" fill="#f43f5e" fillOpacity={0.12} strokeWidth={2} />
+                        <Radar name="SOHO" dataKey="SOHO" stroke="#f59e0b" fill="#f59e0b" fillOpacity={0.08} strokeWidth={1.5} strokeDasharray="4 2" />
+                        <Radar name="Aditya-L1" dataKey="AdityaL1" stroke="#22d3ee" fill="#22d3ee" fillOpacity={0.08} strokeWidth={1.5} strokeDasharray="2 3" />
+                        <Legend iconSize={8} wrapperStyle={{ fontSize: 10, color: 'rgba(148,163,184,0.6)' }} />
                       </RadarChart>
                     </ResponsiveContainer>
                   </div>
                 </div>
-                <div className="glass-panel p-6 rounded-xl border border-neutral-900/20">
-                  <h3 className="text-xs font-bold text-neutral-400 tracking-widest uppercase mb-1">Active Region Analysis</h3>
-                  <p className="text-[10px] text-neutral-400/30 mb-4">Vision-extracted magnetic complexity &amp; flare probability</p>
+                <div className="glass-panel p-6 rounded-2xl">
+                  <h3 className="text-xs font-bold text-white tracking-widest uppercase mb-1">Active Region Analysis</h3>
+                  <p className="text-[10px] text-slate-400 mb-4">Vision-extracted magnetic complexity &amp; flare probability</p>
                   <div className="space-y-4">
                     {ACTIVE_REGIONS.map((ar, i) => {
                       const prob = i === 0 ? flareProb : i === 1 ? flareProb * 0.45 : flareProb * 0.15;
                       return (
-                        <div key={ar.id} className="border border-neutral-900/15 rounded-lg p-3 bg-black/30">
+                        <div key={ar.id} className="border border-slate-800/60 rounded-xl p-3 bg-slate-950/40">
                           <div className="flex items-center justify-between mb-2">
-                            <span className={`text-xs font-bold font-mono ${i === 0 ? 'text-neutral-400' : 'text-neutral-400/60'}`}>{ar.id}</span>
-                            <span className="text-[9px] text-neutral-400/30">Class {ar.arClass} · {ar.area} uH</span>
+                            <span className={`text-xs font-bold font-mono ${i === 0 ? 'text-rose-400' : i === 1 ? 'text-amber-400' : 'text-slate-400'}`}>{ar.id}</span>
+                            <span className="text-[9px] text-slate-500">Class {ar.arClass} · {ar.area} uH</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <div className="flex-1 bg-neutral-950/20 rounded-full h-1.5">
-                              <div className="h-1.5 rounded-full transition-all duration-1000" style={{ width: `${prob * 100}%`, background: i === 0 ? '#cc0000' : i === 1 ? '#884400' : '#444' }} />
+                            <div className="flex-1 bg-slate-800/60 rounded-full h-1.5">
+                              <div className="h-1.5 rounded-full transition-all duration-1000" style={{ width: `${prob * 100}%`, background: i === 0 ? 'linear-gradient(90deg,#f43f5e,#fb7185)' : i === 1 ? 'linear-gradient(90deg,#f59e0b,#fbbf24)' : '#475569' }} />
                             </div>
-                            <span className="text-[10px] font-mono text-neutral-400/50 w-10 text-right">{(prob * 100).toFixed(0)}%</span>
+                            <span className="text-[10px] font-mono text-slate-400 w-10 text-right">{(prob * 100).toFixed(0)}%</span>
                           </div>
-                          <div className="flex items-center justify-between mt-1.5 text-[9px] text-neutral-400/25">
+                          <div className="flex items-center justify-between mt-1.5 text-[9px] text-slate-500">
                             <span>Max: {ar.hale}</span><span>Vision conf: {95 - i * 8}%</span>
                           </div>
                         </div>
@@ -1097,23 +1130,23 @@ export default function Dashboard() {
             const filteredImages = galleryCategory === 'All' ? ADITYA_GALLERY_IMAGES : ADITYA_GALLERY_IMAGES.filter(img => img.category === galleryCategory);
             const currentLightboxIndex = selectedLightbox ? filteredImages.findIndex(img => img.id === selectedLightbox.id) : -1;
             return (
-              <div className="space-y-6">
+              <div className="space-y-6 animate-card-enter">
                 {/* Gallery Header */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                   <div>
-                    <h2 className="text-base font-bold text-neutral-400 tracking-widest uppercase">Aditya-L1 Solar Observatory</h2>
-                    <p className="text-[10px] text-neutral-400/30 mt-0.5">Images captured by ISRO Aditya-L1 mission instruments — SoLEXS · HEL1OS · SUIT · VELC · ASPEX · MAG</p>
+                    <h2 className="text-base font-bold text-white tracking-widest uppercase">Aditya-L1 Solar Observatory</h2>
+                    <p className="text-[10px] text-slate-400 mt-0.5">Images captured by ISRO Aditya-L1 mission instruments — SoLEXS · HEL1OS · SUIT · VELC · ASPEX · MAG</p>
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <Filter className="w-3.5 h-3.5 text-neutral-400/60" />
+                    <Filter className="w-3.5 h-3.5 text-slate-400" />
                     {galleryCategories.map(cat => (
                       <button
                         key={cat}
                         onClick={() => setGalleryCategory(cat)}
                         className={`px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase border transition-all duration-200 ${
                           galleryCategory === cat
-                            ? 'bg-neutral-600 border-neutral-500 text-white glow-white-strong'
-                            : 'bg-transparent border-neutral-900/30 text-neutral-400/40 hover:text-neutral-400/80 hover:border-neutral-500/40'
+                            ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-300 shadow-[0_0_12px_rgba(34,211,238,0.15)]'
+                            : 'bg-transparent border-slate-700/40 text-slate-500 hover:text-slate-300 hover:border-slate-600/60'
                         }`}
                       >
                         {cat}
@@ -1123,17 +1156,17 @@ export default function Dashboard() {
                 </div>
 
                 {/* Stats Bar */}
-                <div className="flex items-center gap-6 px-4 py-3 glass-panel rounded-xl border border-neutral-900/20">
+                <div className="flex items-center gap-6 px-4 py-3 glass-panel rounded-xl">
                   <div className="flex items-center gap-2">
-                    <Grid className="w-4 h-4 text-neutral-400/60" />
-                    <span className="text-[11px] text-neutral-400/50 tracking-wider">{filteredImages.length} Images</span>
+                    <Grid className="w-4 h-4 text-cyan-400/60" />
+                    <span className="text-[11px] text-slate-400 tracking-wider">{filteredImages.length} Images</span>
                   </div>
-                  <div className="w-px h-4 bg-neutral-900/30" />
+                  <div className="w-px h-4 bg-slate-700/40" />
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-neutral-500 animate-pulse" />
-                    <span className="text-[11px] text-neutral-400/50 tracking-wider">Live Mission Data — Aditya-L1 @ L1 Halo Orbit</span>
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="text-[11px] text-slate-400 tracking-wider">Live Mission Data — Aditya-L1 @ L1 Halo Orbit</span>
                   </div>
-                  <div className="ml-auto flex items-center gap-2 text-[10px] text-neutral-400/30">
+                  <div className="ml-auto flex items-center gap-2 text-[10px] text-slate-500">
                     <Search className="w-3.5 h-3.5" />
                     <span>Click any image to expand</span>
                   </div>
@@ -1144,7 +1177,7 @@ export default function Dashboard() {
                   {filteredImages.map((img, idx) => (
                     <div
                       key={img.id}
-                      className="gallery-card relative overflow-hidden rounded-xl border border-neutral-900/20 bg-[#0a0a0a] cursor-pointer group"
+                      className="gallery-card relative overflow-hidden rounded-2xl border border-slate-800/60 bg-slate-950/60 cursor-pointer group animate-card-enter"
                       style={{ animationDelay: `${idx * 60}ms` }}
                       onClick={() => setSelectedLightbox(img)}
                     >
@@ -1157,22 +1190,22 @@ export default function Dashboard() {
                           loading="lazy"
                         />
                         {/* Gradient Overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
                         {/* Top Badge */}
                         <div className="absolute top-2 left-2 flex gap-1">
-                          <span className="px-2 py-0.5 bg-neutral-600/80 backdrop-blur-sm text-white text-[9px] font-bold rounded-full tracking-wider uppercase border border-neutral-400/30">
+                          <span className="px-2 py-0.5 bg-cyan-500/20 backdrop-blur-sm text-cyan-300 text-[9px] font-bold rounded-full tracking-wider uppercase border border-cyan-400/30">
                             {img.category}
                           </span>
                         </div>
                         {/* Expand Icon */}
                         <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                          <div className="w-7 h-7 bg-black/70 backdrop-blur-sm rounded-full flex items-center justify-center border border-neutral-900/30">
-                            <Maximize2 className="w-3.5 h-3.5 text-neutral-400" />
+                          <div className="w-7 h-7 bg-slate-950/70 backdrop-blur-sm rounded-full flex items-center justify-center border border-cyan-400/30">
+                            <Maximize2 className="w-3.5 h-3.5 text-cyan-300" />
                           </div>
                         </div>
                         {/* Wavelength overlay on hover */}
                         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                          <span className="px-3 py-1.5 bg-black/80 backdrop-blur-sm border border-neutral-500/30 text-neutral-400 text-[10px] font-mono rounded-full">
+                          <span className="px-3 py-1.5 bg-slate-950/80 backdrop-blur-sm border border-cyan-400/30 text-cyan-300 text-[10px] font-mono rounded-full">
                             λ {img.wavelength}
                           </span>
                         </div>
@@ -1180,12 +1213,12 @@ export default function Dashboard() {
 
                       {/* Card Info */}
                       <div className="p-3">
-                        <h3 className="text-[11px] font-bold text-neutral-400 leading-tight line-clamp-2 mb-1 group-hover:text-neutral-300 transition-colors">{img.title}</h3>
-                        <p className="text-[9px] text-neutral-400/40 mb-2 font-mono">{img.instrument}</p>
-                        <p className="text-[9px] text-neutral-400/30 leading-relaxed line-clamp-2">{img.description}</p>
-                        <div className="flex items-center justify-between mt-3 pt-2 border-t border-neutral-900/10">
-                          <span className="text-[9px] text-neutral-400/25 font-mono">{img.date}</span>
-                          <span className="text-[9px] text-neutral-400/50 font-mono">{img.id}</span>
+                        <h3 className="text-[11px] font-bold text-white leading-tight line-clamp-2 mb-1 group-hover:text-cyan-200 transition-colors">{img.title}</h3>
+                        <p className="text-[9px] text-cyan-400/60 mb-2 font-mono">{img.instrument}</p>
+                        <p className="text-[9px] text-slate-500 leading-relaxed line-clamp-2">{img.description}</p>
+                        <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-800/40">
+                          <span className="text-[9px] text-slate-500 font-mono">{img.date}</span>
+                          <span className="text-[9px] text-slate-600 font-mono">{img.id}</span>
                         </div>
                       </div>
                     </div>
@@ -1196,17 +1229,17 @@ export default function Dashboard() {
                 {selectedLightbox && (
                   <div
                     className="fixed inset-0 z-50 flex items-center justify-center p-4"
-                    style={{ background: 'rgba(0,0,0,0.92)', backdropFilter: 'blur(12px)' }}
+                    style={{ background: 'rgba(3,7,18,0.95)', backdropFilter: 'blur(16px)' }}
                     onClick={(e) => { if (e.target === e.currentTarget) setSelectedLightbox(null); }}
                   >
-                    <div className="relative max-w-5xl w-full glass-panel rounded-2xl border border-neutral-900/30 overflow-hidden" style={{ maxHeight: '90vh' }}>
+                    <div className="relative max-w-5xl w-full glass-panel rounded-2xl border border-cyan-400/20 overflow-hidden shadow-[0_0_60px_rgba(34,211,238,0.12)]" style={{ maxHeight: '90vh' }}>
                       {/* Header */}
-                      <div className="flex items-center justify-between p-4 border-b border-neutral-900/20">
+                      <div className="flex items-center justify-between p-4 border-b border-slate-800/60">
                         <div>
-                          <span className="px-2 py-0.5 bg-neutral-600/30 border border-neutral-500/40 text-neutral-300 text-[9px] font-bold rounded-full tracking-widest uppercase mr-2">
+                          <span className="px-2 py-0.5 bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-[9px] font-bold rounded-full tracking-widest uppercase mr-2">
                             {selectedLightbox.category}
                           </span>
-                          <span className="text-[10px] text-neutral-400/40 font-mono">{selectedLightbox.id} · {selectedLightbox.date}</span>
+                          <span className="text-[10px] text-slate-400 font-mono">{selectedLightbox.id} · {selectedLightbox.date}</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <button
@@ -1217,14 +1250,14 @@ export default function Dashboard() {
                               a.download = selectedLightbox.id + '.jpg';
                               a.click();
                             }}
-                            className="w-8 h-8 flex items-center justify-center rounded-lg bg-neutral-950/30 border border-neutral-500/20 text-neutral-400/50 hover:text-neutral-400 hover:border-neutral-500/40 transition-all"
+                            className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-900/60 border border-slate-700/40 text-slate-400 hover:text-cyan-300 hover:border-cyan-400/40 transition-all"
                             title="Download"
                           >
                             <Download className="w-3.5 h-3.5" />
                           </button>
                           <button
                             onClick={() => setSelectedLightbox(null)}
-                            className="w-8 h-8 flex items-center justify-center rounded-lg bg-neutral-950/30 border border-neutral-900/30 text-neutral-400/60 hover:text-neutral-400 hover:border-neutral-500/40 transition-all"
+                            className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-900/60 border border-slate-700/40 text-slate-400 hover:text-rose-400 hover:border-rose-400/40 transition-all"
                           >
                             <X className="w-4 h-4" />
                           </button>
@@ -1233,7 +1266,7 @@ export default function Dashboard() {
 
                       <div className="flex flex-col md:flex-row" style={{ maxHeight: 'calc(90vh - 70px)', overflow: 'hidden' }}>
                         {/* Image Area */}
-                        <div className="relative flex-1 bg-black flex items-center justify-center" style={{ minHeight: 300 }}>
+                        <div className="relative flex-1 bg-slate-950 flex items-center justify-center" style={{ minHeight: 300 }}>
                           <img
                             src={selectedLightbox.src}
                             alt={selectedLightbox.title}
@@ -1244,7 +1277,7 @@ export default function Dashboard() {
                           {currentLightboxIndex > 0 && (
                             <button
                               onClick={(e) => { e.stopPropagation(); setSelectedLightbox(filteredImages[currentLightboxIndex - 1]); }}
-                              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/70 border border-neutral-900/30 text-neutral-400/60 hover:text-neutral-400 hover:border-neutral-500/50 transition-all"
+                              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-slate-950/70 border border-cyan-400/30 text-cyan-300 hover:bg-cyan-500/20 hover:border-cyan-400/60 transition-all"
                             >
                               ‹
                             </button>
@@ -1252,21 +1285,21 @@ export default function Dashboard() {
                           {currentLightboxIndex < filteredImages.length - 1 && (
                             <button
                               onClick={(e) => { e.stopPropagation(); setSelectedLightbox(filteredImages[currentLightboxIndex + 1]); }}
-                              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/70 border border-neutral-900/30 text-neutral-400/60 hover:text-neutral-400 hover:border-neutral-500/50 transition-all"
+                              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-slate-950/70 border border-cyan-400/30 text-cyan-300 hover:bg-cyan-500/20 hover:border-cyan-400/60 transition-all"
                             >
                               ›
                             </button>
                           )}
                           {/* Image counter */}
-                          <div className="absolute bottom-3 right-3 px-2 py-1 bg-black/70 border border-neutral-900/20 rounded-full text-[9px] text-neutral-400/40 font-mono">
+                          <div className="absolute bottom-3 right-3 px-2 py-1 bg-slate-950/70 border border-slate-700/40 rounded-full text-[9px] text-slate-400 font-mono">
                             {currentLightboxIndex + 1} / {filteredImages.length}
                           </div>
                         </div>
 
                         {/* Details Sidebar */}
-                        <div className="w-full md:w-72 flex-shrink-0 overflow-y-auto border-t md:border-t-0 md:border-l border-neutral-900/20 p-5 space-y-4">
-                          <h3 className="text-sm font-bold text-neutral-400 leading-tight">{selectedLightbox.title}</h3>
-                          <p className="text-[11px] text-neutral-400/60 leading-relaxed">{selectedLightbox.description}</p>
+                        <div className="w-full md:w-72 flex-shrink-0 overflow-y-auto border-t md:border-t-0 md:border-l border-slate-800/60 p-5 space-y-4">
+                          <h3 className="text-sm font-bold text-white leading-tight">{selectedLightbox.title}</h3>
+                          <p className="text-[11px] text-slate-400 leading-relaxed">{selectedLightbox.description}</p>
                           <div className="space-y-2">
                             {[
                               { label: 'Instrument', value: selectedLightbox.instrument },
@@ -1275,22 +1308,22 @@ export default function Dashboard() {
                               { label: 'Image ID', value: selectedLightbox.id },
                               { label: 'Category', value: selectedLightbox.category },
                             ].map(({ label, value }) => (
-                              <div key={label} className="flex flex-col gap-0.5 pb-2 border-b border-neutral-900/10">
-                                <span className="text-[9px] text-neutral-400/30 tracking-widest uppercase">{label}</span>
-                                <span className="text-[11px] font-mono text-neutral-400/80">{value}</span>
+                              <div key={label} className="flex flex-col gap-0.5 pb-2 border-b border-slate-800/40">
+                                <span className="text-[9px] text-slate-500 tracking-widest uppercase">{label}</span>
+                                <span className="text-[11px] font-mono text-slate-300">{value}</span>
                               </div>
                             ))}
                           </div>
                           {/* Thumbnail strip */}
                           <div>
-                            <p className="text-[9px] text-neutral-400/20 tracking-widest uppercase mb-2">More in {galleryCategory === 'All' ? 'Gallery' : galleryCategory}</p>
+                            <p className="text-[9px] text-slate-500 tracking-widest uppercase mb-2">More in {galleryCategory === 'All' ? 'Gallery' : galleryCategory}</p>
                             <div className="flex gap-1.5 flex-wrap">
                               {filteredImages.slice(0, 6).map(img => (
                                 <button
                                   key={img.id}
                                   onClick={() => setSelectedLightbox(img)}
                                   className={`w-12 h-10 rounded overflow-hidden border transition-all ${
-                                    img.id === selectedLightbox.id ? 'border-neutral-500 opacity-100' : 'border-neutral-900/20 opacity-50 hover:opacity-80 hover:border-neutral-500/50'
+                                    img.id === selectedLightbox.id ? 'border-cyan-400 opacity-100 shadow-[0_0_8px_rgba(34,211,238,0.3)]' : 'border-slate-700/40 opacity-50 hover:opacity-80 hover:border-cyan-400/40'
                                   }`}
                                 >
                                   <img src={img.src} alt={img.title} className="w-full h-full object-cover" />
@@ -1308,28 +1341,32 @@ export default function Dashboard() {
           })()}
 
           {activeTab === 'simulation' && (
-            <div className="space-y-6">
-              <div className="glass-panel p-6 rounded-xl border border-neutral-900/20 glow-white">
-                <h3 className="text-sm font-bold text-neutral-400 tracking-widest uppercase mb-6">Risk Scenario Simulator</h3>
-                <div className="flex gap-3 mb-8">
+            <div className="space-y-6 animate-card-enter">
+              <div className="glass-panel p-6 rounded-2xl glow-white relative overflow-hidden">
+                <div className="scan-beam" />
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="text-sm font-bold text-white tracking-widest uppercase">Risk Scenario Simulator</h3>
+                  <span className="text-[10px] text-slate-400">Select a GOES class to simulate impact across subsystems</span>
+                </div>
+                <div className="flex gap-3 mb-8 mt-4">
                   {['C5.0', 'M1.0', 'M5.0', 'X1.0', 'X5.0'].map((val) => (
                     <button key={val} onClick={() => handleSimulate(val)}
-                      className={`px-5 py-2.5 rounded-lg text-xs font-bold tracking-wider uppercase transition-all duration-200 ${
-                        goesClass === val ? 'bg-neutral-600 text-neutral-400 glow-white-strong' : 'bg-neutral-950/20 text-neutral-400/40 hover:text-neutral-400 hover:bg-neutral-900/30 border border-neutral-500/20'
+                      className={`px-5 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase transition-all duration-200 ${
+                        goesClass === val ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 shadow-[0_0_20px_rgba(34,211,238,0.3)]' : 'bg-slate-900/60 text-slate-400 hover:text-white hover:bg-slate-800/60 border border-slate-700/40'
                       }`}>{val}</button>
                   ))}
-                  {isSimulating && <button onClick={() => setIsSimulating(false)} className="px-5 py-2.5 bg-neutral-950/40 text-neutral-400 border border-neutral-500/20 rounded-lg text-xs font-bold tracking-wider uppercase">Reset</button>}
+                  {isSimulating && <button onClick={() => setIsSimulating(false)} className="px-5 py-2.5 bg-rose-500/15 text-rose-400 border border-rose-400/30 rounded-xl text-xs font-bold tracking-wider uppercase hover:bg-rose-500/25 transition-all">Reset</button>}
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {[
-                    { label: 'Solar Hazard Index', value: shiScore.toFixed(2), valueClass: 'text-neutral-500', badge: true },
-                    { label: 'GPS Position Error', value: goesClass.startsWith('X') ? '14.8' : goesClass.startsWith('M') ? '5.4' : '1.5', valueClass: 'text-neutral-400', unit: 'm' },
-                    { label: 'NavIC Scintillation (S4)', value: goesClass.startsWith('X') ? '0.85' : goesClass.startsWith('M') ? '0.45' : '0.15', valueClass: 'text-neutral-400' },
+                    { label: 'Solar Hazard Index', value: shiScore.toFixed(2), valueClass: 'text-amber-300', badge: true },
+                    { label: 'GPS Position Error', value: goesClass.startsWith('X') ? '14.8' : goesClass.startsWith('M') ? '5.4' : '1.5', valueClass: 'text-rose-300', unit: 'm' },
+                    { label: 'NavIC Scintillation (S4)', value: goesClass.startsWith('X') ? '0.85' : goesClass.startsWith('M') ? '0.45' : '0.15', valueClass: 'text-cyan-300' },
                   ].map((card, i) => (
-                    <div key={i} className="glass-card p-5 rounded-xl glow-white-border">
-                      <span className="text-[10px] text-neutral-400/40 block mb-2 tracking-widest uppercase">{card.label}</span>
+                    <div key={i} className="glass-card p-5 rounded-2xl animate-card-enter" style={{ animationDelay: `${i * 75}ms` }}>
+                      <span className="text-[10px] text-slate-400 block mb-2 tracking-widest uppercase">{card.label}</span>
                       <div className={`text-4xl font-extrabold font-mono tabular-nums mb-2 ${card.valueClass}`}>
-                        {card.value}{card.unit && <span className="text-sm text-neutral-400/40 ml-1">{card.unit}</span>}
+                        {card.value}{card.unit && <span className="text-sm text-slate-500 ml-1">{card.unit}</span>}
                       </div>
                       {card.badge && <span className={`text-[10px] font-bold border px-2.5 py-1 rounded-full tracking-wider uppercase ${getCategoryBadge(shiCategory)}`}>{shiCategory}</span>}
                     </div>
@@ -1340,50 +1377,68 @@ export default function Dashboard() {
           )}
 
           {activeTab === 'research' && (
-            <div className="glass-panel p-6 rounded-xl border border-neutral-900/20">
-              <h3 className="text-sm font-bold text-neutral-400 tracking-widest uppercase mb-6">Research Leaderboard</h3>
-              <table className="w-full text-left text-xs">
-                <thead><tr className="border-b border-neutral-900/20 text-neutral-400/40">{['Model','TSS','Lead Time','F1 Score','Accuracy'].map(h => <th key={h} className="py-3 px-4 tracking-wider uppercase text-[10px]">{h}</th>)}</tr></thead>
-                <tbody>{benchmarkLeaderboard.map((item, idx) => (
-                  <tr key={idx} className="border-b border-neutral-900/10 hover:bg-white/[0.02] transition-colors">
-                    <td className="py-3 px-4 font-semibold text-neutral-400/80">{item.model}</td>
-                    <td className="py-3 px-4 text-neutral-400 font-bold font-mono">{item.tss.toFixed(2)}</td>
-                    <td className="py-3 px-4 font-mono text-neutral-400/60">{item.leadTime}</td>
-                    <td className="py-3 px-4 font-mono text-neutral-400/60">{item.f1.toFixed(2)}</td>
-                    <td className="py-3 px-4 font-mono text-neutral-400/60">{(item.accuracy * 100).toFixed(0)}%</td>
-                  </tr>
-                ))}</tbody>
-              </table>
+            <div className="animate-card-enter">
+              <div className="glass-panel p-6 rounded-2xl">
+                <div className="flex items-center justify-between mb-6">
+                  <h3 className="text-sm font-bold text-white tracking-widest uppercase">Research Leaderboard</h3>
+                  <span className="px-3 py-1 bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-[10px] font-bold tracking-wider uppercase rounded-full">Benchmark v2.4</span>
+                </div>
+                <div className="overflow-x-auto rounded-xl border border-slate-800/60">
+                  <table className="w-full text-left text-xs">
+                    <thead><tr className="bg-slate-900/60 text-slate-400">{['Model','TSS','Lead Time','F1 Score','Accuracy'].map(h => <th key={h} className="py-3 px-4 tracking-wider uppercase text-[10px] font-semibold">{h}</th>)}</tr></thead>
+                    <tbody>{benchmarkLeaderboard.map((item, idx) => (
+                      <tr key={idx} className={`border-b border-slate-800/40 hover:bg-cyan-500/5 transition-colors ${idx === 0 ? 'bg-amber-500/5' : ''}`}>
+                        <td className="py-3 px-4 font-semibold text-white">
+                          {idx === 0 && <span className="inline-block mr-2 px-1.5 py-0.5 bg-amber-500/20 text-amber-400 text-[8px] font-bold rounded tracking-widest">TOP</span>}
+                          {item.model}
+                        </td>
+                        <td className="py-3 px-4 text-cyan-300 font-bold font-mono">{item.tss.toFixed(2)}</td>
+                        <td className="py-3 px-4 font-mono text-slate-400">{item.leadTime}</td>
+                        <td className="py-3 px-4 font-mono text-slate-400">{item.f1.toFixed(2)}</td>
+                        <td className="py-3 px-4 font-mono text-emerald-300">{(item.accuracy * 100).toFixed(0)}%</td>
+                      </tr>
+                    ))}</tbody>
+                  </table>
+                </div>
+              </div>
             </div>
           )}
 
           {activeTab === 'copilot' && (
-            <div className="glass-panel rounded-xl border border-neutral-900/20 flex flex-col h-[520px]">
-              <div className="p-4 border-b border-neutral-900/20 flex items-center justify-between">
-                <div>
-                  <h3 className="text-sm font-bold text-neutral-400 tracking-widest uppercase">Space Weather Copilot</h3>
-                  <p className="text-[10px] text-neutral-400/30 mt-0.5">Grounded to space weather literature, ISRO manuals &amp; Solar Vision outputs</p>
+            <div className="glass-panel rounded-2xl flex flex-col h-[520px] animate-card-enter overflow-hidden">
+              <div className="p-4 border-b border-slate-800/60 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-[0_0_12px_rgba(34,211,238,0.3)]">
+                    <Sparkles className="w-4 h-4 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-white tracking-widest uppercase">Space Weather Copilot</h3>
+                    <p className="text-[10px] text-slate-400 mt-0.5">Grounded to space weather literature, ISRO manuals &amp; Solar Vision outputs</p>
+                  </div>
                 </div>
-                <div className="text-[10px] text-neutral-400 flex items-center gap-1.5">
-                  <Database className="w-4 h-4" />
-                  <span className="tracking-wider uppercase">RAG Active</span>
+                <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30">
+                  <Database className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="text-[10px] text-emerald-300 font-bold tracking-wider uppercase">RAG Active</span>
                 </div>
               </div>
               <div className="flex-1 overflow-y-auto p-4 space-y-4">
                 {chatHistory.map((msg, idx) => (
                   <div key={idx} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
-                    <div className={`max-w-[70%] p-3 rounded-lg text-xs leading-relaxed ${
-                      msg.sender === 'user' ? 'bg-neutral-600 text-neutral-400 rounded-br-none' : 'bg-[#0a0a0a] text-neutral-400/80 border border-neutral-900/20 rounded-bl-none'
+                    <div className={`max-w-[70%] p-3 rounded-xl text-xs leading-relaxed ${
+                      msg.sender === 'user' ? 'bg-gradient-to-br from-cyan-600/40 to-blue-700/40 text-slate-200 border border-cyan-500/30 rounded-br-none' : 'bg-slate-900/80 text-slate-300 border border-slate-700/50 rounded-bl-none'
                     }`}>{msg.text}</div>
                   </div>
                 ))}
-                {isTyping && <div className="flex justify-start"><div className="bg-[#0a0a0a] text-neutral-400/40 border border-neutral-900/20 p-3 rounded-lg text-xs animate-pulse">Analyzing query &amp; vector documents...</div></div>}
+                {isTyping && <div className="flex justify-start"><div className="bg-slate-900/80 border border-slate-700/50 p-3 rounded-xl rounded-bl-none text-xs flex items-center gap-1.5"><span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce" style={{animationDelay:'0ms'}} /><span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce" style={{animationDelay:'150ms'}} /><span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce" style={{animationDelay:'300ms'}} /></div></div>}
               </div>
-              <form onSubmit={handleSendMessage} className="p-4 border-t border-neutral-900/20 flex gap-2">
+              <form onSubmit={handleSendMessage} className="p-4 border-t border-slate-800/60 flex gap-2">
                 <input type="text" id="copilot-input" value={chatInput} onChange={(e) => setChatInput(e.target.value)}
                   placeholder="Ask about solar flares, vision predictions, or NOAA catalogs..."
-                  className="flex-1 bg-[#050505] border border-neutral-900/20 rounded-lg px-4 py-2.5 text-xs text-neutral-400 placeholder-white/20 focus:outline-none focus:border-neutral-500/40 transition-colors" />
-                <button type="submit" className="px-5 py-2.5 bg-neutral-600 hover:bg-neutral-700 text-neutral-400 rounded-lg text-xs font-bold tracking-widest uppercase transition-colors">Send</button>
+                  className="flex-1 bg-slate-900/80 border border-slate-700/60 rounded-xl px-4 py-2.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-400/50 transition-colors" />
+                <button type="submit" className="relative overflow-hidden px-5 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 rounded-xl text-xs font-bold tracking-widest uppercase transition-all shadow-[0_0_15px_rgba(34,211,238,0.3)] hover:shadow-[0_0_25px_rgba(34,211,238,0.5)]">
+                  <span className="animate-shimmer absolute inset-0" />
+                  Send
+                </button>
               </form>
             </div>
           )}
