@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 280" width="1160" height="280" role="img" aria-label="ASTRONOVA 15-Model Public AI Ecosystem">
+  <defs>
+    <linearGradient id="ecoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050916"/>
+      <stop offset="100%" stop-color="#0c152e"/>
+    </linearGradient>
+    <linearGradient id="c1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f2544"/>
+      <stop offset="100%" stop-color="#0a1628"/>
+    </linearGradient>
+    <linearGradient id="c2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0d112b"/>
+    </linearGradient>
+    <linearGradient id="c3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b1d0c"/>
+      <stop offset="100%" stop-color="#18101c"/>
+    </linearGradient>
+    <linearGradient id="c4" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#06312d"/>
+      <stop offset="100%" stop-color="#071921"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fb923c"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="280" rx="16" fill="url(#ecoBg)" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="580" y="34" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="1.4">PUBLIC AI MODEL ECOSYSTEM (15 MODELS)</text>
+
+  <!-- Stage 1: Classical ML -->
+  <g transform="translate(30, 56)">
+    <rect width="246" height="196" rx="12" fill="url(#c1)" stroke="#38bdf8" stroke-width="1.4"/>
+    <rect x="0" y="0" width="246" height="36" rx="12" fill="#0ea5e9" fill-opacity="0.18"/>
+    <text x="123" y="23" text-anchor="middle" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="13" font-weight="700">CLASSICAL ML (5)</text>
+    <g font-family="ui-monospace, monospace" font-size="11.5" fill="#cbd5e1">
+      <text x="18" y="62">01  Logistic Regression</text>
+      <text x="18" y="88">02  Calibrated Linear SVM</text>
+      <text x="18" y="114">03  Random Forest</text>
+      <text x="18" y="140">04  XGBoost</text>
+      <text x="18" y="166">05  LightGBM</text>
+    </g>
+    <text x="123" y="186" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10">65 GOES Causal Features</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="278" y1="154" x2="314" y2="154" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrowCyan)">
+    <animate attributeName="stroke-dashoffset" values="20;0" dur="1.2s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Stage 2: Deep Learning -->
+  <g transform="translate(318, 56)">
+    <rect width="246" height="196" rx="12" fill="url(#c2)" stroke="#8b5cf6" stroke-width="1.4"/>
+    <rect x="0" y="0" width="246" height="36" rx="12" fill="#8b5cf6" fill-opacity="0.18"/>
+    <text x="123" y="23" text-anchor="middle" fill="#c4b5fd" font-family="system-ui, sans-serif" font-size="13" font-weight="700">DEEP LEARNING (6)</text>
+    <g font-family="ui-monospace, monospace" font-size="11.5" fill="#cbd5e1">
+      <text x="18" y="58">06  BiLSTM (SolarBiLSTMNet)</text>
+      <text x="18" y="82">07  GRU (SolarGRUNet)</text>
+      <text x="18" y="106">08  TCN (Causal Dilated)</text>
+      <text x="18" y="130">09  Baseline Transformer</text>
+      <text x="18" y="154">10  Optimized Transformer</text>
+      <text x="18" y="178">11  Multi-Horizon Net (6h)</text>
+    </g>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="566" y1="154" x2="602" y2="154" stroke="#a78bfa" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrowViolet)">
+    <animate attributeName="stroke-dashoffset" values="20;0" dur="1.2s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Stage 3: Multimodal AI -->
+  <g transform="translate(606, 56)">
+    <rect width="256" height="196" rx="12" fill="url(#c3)" stroke="#fb923c" stroke-width="1.4"/>
+    <rect x="0" y="0" width="256" height="36" rx="12" fill="#f97316" fill-opacity="0.20"/>
+    <text x="128" y="23" text-anchor="middle" fill="#fdba74" font-family="system-ui, sans-serif" font-size="13" font-weight="700">MULTIMODAL AI (4)</text>
+    <g font-family="ui-monospace, monospace" font-size="11.5" fill="#cbd5e1">
+      <text x="16" y="64">12  Early Fusion GRU</text>
+      <text x="16" y="94">13  Intermediate Fusion GRU</text>
+      <text x="16" y="124" fill="#fca5a5">14  Attention Fusion [BLOCKED]</text>
+      <text x="16" y="154">15  Multimodal Transformer</text>
+    </g>
+    <text x="128" y="182" text-anchor="middle" fill="#fb923c" font-family="ui-monospace, monospace" font-size="9.8">GOES + SoLEXS + HEL1OS</text>
+  </g>
+
+  <!-- Connector 3 -> 4 -->
+  <line x1="864" y1="154" x2="900" y2="154" stroke="#fb923c" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrowOrange)">
+    <animate attributeName="stroke-dashoffset" values="20;0" dur="1.2s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Stage 4: Unified Inference -->
+  <g transform="translate(904, 56)">
+    <rect width="226" height="196" rx="12" fill="url(#c4)" stroke="#2dd4bf" stroke-width="1.4"/>
+    <rect x="0" y="0" width="226" height="36" rx="12" fill="#14b8a6" fill-opacity="0.20"/>
+    <text x="113" y="23" text-anchor="middle" fill="#5eead4" font-family="system-ui, sans-serif" font-size="13" font-weight="700">UNIFIED INFERENCE</text>
+    <g font-family="ui-monospace, monospace" font-size="11" fill="#cbd5e1" text-anchor="middle">
+      <text x="113" y="66">SHA-256 Verification</text>
+      <text x="113" y="94">Temp. Calibration (Val)</text>
+      <text x="113" y="122">Blocked-Model Guard</text>
+      <text x="113" y="150">FastAPI /api/v1/unified</text>
+    </g>
+    <rect x="28" y="164" width="170" height="22" rx="6" fill="#0f766e" fill-opacity="0.45"/>
+    <text x="113" y="179" text-anchor="middle" fill="#99f6e4" font-family="ui-monospace, monospace" font-size="10" font-weight="700">14 Enabled • 1 Blocked</text>
+  </g>
+</svg>

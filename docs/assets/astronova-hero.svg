@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="ASTRONOVA Space Weather Intelligence Hero Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030712"/>
+      <stop offset="45%" stop-color="#081229"/>
+      <stop offset="100%" stop-color="#0f1030"/>
+    </linearGradient>
+    <radialGradient id="sunCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="28%" stop-color="#fbbf24"/>
+      <stop offset="62%" stop-color="#f97316"/>
+      <stop offset="88%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#7c2d12" stop-opacity="0.9"/>
+    </radialGradient>
+    <radialGradient id="sunCorona" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#f97316" stop-opacity="0.22"/>
+      <stop offset="75%" stop-color="#7c3aed" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebulaCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#67e8f9"/>
+      <stop offset="80%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#fdba74"/>
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00e5ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ff7a18" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="fineGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.6" opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <!-- Deep Space Background -->
+  <rect width="1200" height="360" rx="18" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect width="1200" height="360" rx="18" fill="url(#grid)"/>
+
+  <!-- Atmospheric Nebula Accents -->
+  <ellipse cx="220" cy="70" rx="300" ry="150" fill="url(#nebulaCyan)"/>
+  <ellipse cx="950" cy="180" rx="340" ry="260" fill="url(#sunCorona)">
+    <animate attributeName="rx" values="320;360;320" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="ry" values="240;280;240" dur="8s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- Twinkling Starfield -->
+  <g fill="#e2e8f0">
+    <circle cx="80" cy="54" r="1.4" opacity="0.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="3.1s" repeatCount="indefinite"/></circle>
+    <circle cx="165" cy="112" r="1.0" opacity="0.6"><animate attributeName="opacity" values="0.8;0.1;0.8" dur="4.2s" repeatCount="indefinite"/></circle>
+    <circle cx="290" cy="40" r="1.6" opacity="0.9"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.8s" repeatCount="indefinite"/></circle>
+    <circle cx="420" cy="88" r="1.1" opacity="0.7"><animate attributeName="opacity" values="0.9;0.2;0.9" dur="3.7s" repeatCount="indefinite"/></circle>
+    <circle cx="540" cy="46" r="1.3" opacity="0.6"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="5.1s" repeatCount="indefinite"/></circle>
+    <circle cx="670" cy="96" r="1.5" opacity="0.8"><animate attributeName="opacity" values="0.4;1;0.4" dur="3.4s" repeatCount="indefinite"/></circle>
+    <circle cx="120" cy="278" r="1.2" opacity="0.7"><animate attributeName="opacity" values="0.1;0.9;0.1" dur="4.6s" repeatCount="indefinite"/></circle>
+    <circle cx="310" cy="312" r="1.5" opacity="0.8"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="3.9s" repeatCount="indefinite"/></circle>
+    <circle cx="490" cy="296" r="1.0" opacity="0.6"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.9s" repeatCount="indefinite"/></circle>
+    <circle cx="620" cy="318" r="1.4" opacity="0.7"><animate attributeName="opacity" values="0.9;0.3;0.9" dur="4.0s" repeatCount="indefinite"/></circle>
+    <circle cx="760" cy="260" r="1.1" opacity="0.6"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="3.2s" repeatCount="indefinite"/></circle>
+    <circle cx="1110" cy="60" r="1.5" opacity="0.9"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="1150" cy="290" r="1.2" opacity="0.7"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="4.4s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- Solar Magnetic Field Lines & Orbital Rings -->
+  <g transform="translate(950, 180)">
+    <ellipse rx="158" ry="62" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="6 8" opacity="0.45" transform="rotate(-18)">
+      <animateTransform attributeName="transform" type="rotate" from="-18" to="342" dur="38s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse rx="188" ry="74" fill="none" stroke="#8b5cf6" stroke-width="0.9" stroke-dasharray="3 10" opacity="0.35" transform="rotate(24)">
+      <animateTransform attributeName="transform" type="rotate" from="24" to="-336" dur="52s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Magnetic Flare Loops -->
+    <path d="M -82 -26 C -145 -98, -110 -150, -34 -78" fill="none" stroke="#fb923c" stroke-width="2" opacity="0.7" filter="url(#fineGlow)">
+      <animate attributeName="opacity" values="0.35;0.95;0.35" dur="4.5s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 74 36 C 148 92, 122 146, 40 82" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.65" filter="url(#fineGlow)">
+      <animate attributeName="opacity" values="0.85;0.25;0.85" dur="5.2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M -68 54 C -130 120, -40 165, -8 86" fill="none" stroke="#38bdf8" stroke-width="1.3" opacity="0.55">
+      <animate attributeName="opacity" values="0.25;0.8;0.25" dur="6.0s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Corona Outer Halo -->
+    <circle r="118" fill="url(#sunCorona)" opacity="0.9">
+      <animate attributeName="r" values="112;126;112" dur="5s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Solar Sphere -->
+    <circle r="86" fill="url(#sunCore)" filter="url(#softGlow)"/>
+    <circle r="86" fill="none" stroke="#fde68a" stroke-width="1.5" opacity="0.45"/>
+
+    <!-- Subtle Animated Active Region Glow -->
+    <circle cx="-26" cy="-18" r="14" fill="#fff7ed" opacity="0.35">
+      <animate attributeName="r" values="10;18;10" dur="3.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.2;0.55;0.2" dur="3.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="28" cy="22" r="9" fill="#fef08a" opacity="0.3">
+      <animate attributeName="r" values="7;13;7" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Orbiting Satellite Node (Aditya-L1 / GOES conceptual) -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+      <circle cx="152" cy="0" r="4" fill="#00e5ff" filter="url(#fineGlow)"/>
+      <circle cx="152" cy="0" r="8" fill="none" stroke="#00e5ff" stroke-width="1" opacity="0.6">
+        <animate attributeName="r" values="5;12;5" dur="2.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0.1;0.8" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+  </g>
+
+  <!-- Left Scientific Content -->
+  <g transform="translate(68, 72)">
+    <rect x="0" y="0" width="290" height="28" rx="14" fill="#0f172a" stroke="#00e5ff" stroke-width="0.9" opacity="0.95"/>
+    <circle cx="16" cy="14" r="4" fill="#00e5ff">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="29" y="18" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" letter-spacing="1.2">SOLAR CYCLE 25 RESEARCH</text>
+
+    <text x="0" y="96" fill="url(#titleGrad)" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="68" font-weight="800" letter-spacing="4">ASTRONOVA</text>
+
+    <text x="2" y="132" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="500">AI-Powered Space Weather Intelligence &amp; Solar Flare Forecasting</text>
+
+    <line x1="2" y1="154" x2="620" y2="154" stroke="url(#lineGrad)" stroke-width="2"/>
+
+    <text x="2" y="184" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">GOES XRS  •  Aditya-L1 SoLEXS  •  Aditya-L1 HEL1OS  •  NOAA Flare Catalog</text>
+
+    <!-- Metric Pills -->
+    <g transform="translate(0, 204)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
+      <rect x="0" y="0" width="136" height="32" rx="8" fill="#0b1528" stroke="#1e3a5f"/>
+      <text x="68" y="20" fill="#38bdf8" text-anchor="middle" font-weight="700">15 AI Models</text>
+
+      <rect x="148" y="0" width="166" height="32" rx="8" fill="#0b1528" stroke="#312e81"/>
+      <text x="231" y="20" fill="#a78bfa" text-anchor="middle" font-weight="700">11 Microservices</text>
+
+      <rect x="326" y="0" width="168" height="32" rx="8" fill="#0b1528" stroke="#7c2d12"/>
+      <text x="410" y="20" fill="#fb923c" text-anchor="middle" font-weight="700">SHA-256 Verified</text>
+
+      <rect x="506" y="0" width="144" height="32" rx="8" fill="#0b1528" stroke="#14532d"/>
+      <text x="578" y="20" fill="#4ade80" text-anchor="middle" font-weight="700">0.7799 AUC</text>
+    </g>
+  </g>
+</svg>
